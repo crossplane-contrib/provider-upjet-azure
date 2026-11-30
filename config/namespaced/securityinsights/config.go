@@ -7,7 +7,7 @@ package securityinsights
 import (
 	"github.com/crossplane/upjet/v2/pkg/config"
 
-	"github.com/upbound/provider-azure/v2/config/namespaced/common"
+	"github.com/upbound/provider-azure/v3/config/namespaced/common"
 )
 
 // Configure configures securityinsights/sentinel group
