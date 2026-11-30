@@ -12,8 +12,8 @@ import (
 
 	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
-	"github.com/upbound/provider-azure/v2/apis/cluster/rconfig"
-	"github.com/upbound/provider-azure/v2/config/cluster/common"
+	"github.com/upbound/provider-azure/v3/apis/cluster/rconfig"
+	"github.com/upbound/provider-azure/v3/config/cluster/common"
 )
 
 func msSQLConnectionDetails(attr map[string]interface{}) (map[string][]byte, error) {

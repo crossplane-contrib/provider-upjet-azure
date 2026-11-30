@@ -5,8 +5,8 @@
 package netapp
 
 import (
-	"github.com/upbound/provider-azure/v2/apis/namespaced/rconfig"
-	"github.com/upbound/provider-azure/v2/config/namespaced/common"
+	"github.com/upbound/provider-azure/v3/apis/namespaced/rconfig"
+	"github.com/upbound/provider-azure/v3/config/namespaced/common"
 
 	"github.com/crossplane/upjet/v2/pkg/config"
 )
