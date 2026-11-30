@@ -16,4 +16,14 @@ func Configure(p *config.Provider) {
 		// https://github.com/kubernetes/kubernetes/pull/108382
 		r.Kind = "ServiceBusNamespace"
 	})
+
+	for _, name := range []string{"azurerm_servicebus_topic", "azurerm_servicebus_queue"} {
+		p.AddResourceConfigurator(name, func(r *config.Resource) {
+			// The Standard value of 256 is rejected by Premium namespaces,
+			// which report 1024, and causes a perpetual update loop.
+			r.LateInitializer = config.LateInitializer{
+				IgnoredFields: []string{"max_message_size_in_kilobytes"},
+			}
+		})
+	}
 }

@@ -39,7 +39,7 @@ metadata:
     meta.upbound.io/example-id: servicebus/v1beta1/topic
   labels:
     testing.upbound.io/example-name: servicebus-topic-namespace
-  name: servicebus-topic-namespace
+  name: servicebus-topic-${Rand.RFC1123Subdomain}
 spec:
   forProvider:
     location: West Europe
