@@ -69,6 +69,7 @@ import (
 	v1beta2eventgrid "github.com/upbound/provider-azure/v3/apis/namespaced/eventgrid/v1beta2"
 	v1beta1eventhub "github.com/upbound/provider-azure/v3/apis/namespaced/eventhub/v1beta1"
 	v1beta2eventhub "github.com/upbound/provider-azure/v3/apis/namespaced/eventhub/v1beta2"
+	v1beta1fabric "github.com/upbound/provider-azure/v3/apis/namespaced/fabric/v1beta1"
 	v1beta1fluidrelay "github.com/upbound/provider-azure/v3/apis/namespaced/fluidrelay/v1beta1"
 	v1beta1guestconfiguration "github.com/upbound/provider-azure/v3/apis/namespaced/guestconfiguration/v1beta1"
 	v1beta1hdinsight "github.com/upbound/provider-azure/v3/apis/namespaced/hdinsight/v1beta1"
@@ -195,6 +196,7 @@ func init() {
 		v1beta2eventgrid.SchemeBuilder.AddToScheme,
 		v1beta1eventhub.SchemeBuilder.AddToScheme,
 		v1beta2eventhub.SchemeBuilder.AddToScheme,
+		v1beta1fabric.SchemeBuilder.AddToScheme,
 		v1beta1fluidrelay.SchemeBuilder.AddToScheme,
 		v1beta1guestconfiguration.SchemeBuilder.AddToScheme,
 		v1beta1hdinsight.SchemeBuilder.AddToScheme,

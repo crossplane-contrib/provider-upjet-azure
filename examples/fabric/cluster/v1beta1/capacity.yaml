@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: fabric.azure.upbound.io/v1beta1
+kind: Capacity
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fabric/v1beta1/capacity
+  labels:
+    testing.upbound.io/example-name: fabriccapacity
+  name: fcopvbdy82s3
+spec:
+  forProvider:
+    administrationMembers:
+    - ${data.azurerm_service_principal.provider_testing.object_id}
+    location: Sweden Central
+    resourceGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: fabriccapacity
+    sku:
+      name: F2
+      tier: Fabric
+
+---
+
+apiVersion: azure.upbound.io/v1beta1
+kind: ResourceGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fabric/v1beta1/capacity
+  labels:
+    testing.upbound.io/example-name: fabriccapacity
+  name: fabriccapacity
+spec:
+  forProvider:
+    location: Sweden Central

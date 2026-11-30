@@ -367,6 +367,7 @@ import (
 	namespaceauthorizationrule "github.com/upbound/provider-azure/v3/internal/controller/cluster/eventhub/namespaceauthorizationrule"
 	namespacedisasterrecoveryconfig "github.com/upbound/provider-azure/v3/internal/controller/cluster/eventhub/namespacedisasterrecoveryconfig"
 	namespaceschemagroup "github.com/upbound/provider-azure/v3/internal/controller/cluster/eventhub/namespaceschemagroup"
+	capacity "github.com/upbound/provider-azure/v3/internal/controller/cluster/fabric/capacity"
 	serverfluidrelay "github.com/upbound/provider-azure/v3/internal/controller/cluster/fluidrelay/server"
 	policyvirtualmachineconfigurationassignment "github.com/upbound/provider-azure/v3/internal/controller/cluster/guestconfiguration/policyvirtualmachineconfigurationassignment"
 	hadoopcluster "github.com/upbound/provider-azure/v3/internal/controller/cluster/hdinsight/hadoopcluster"
@@ -1128,6 +1129,7 @@ func Setup_monolith(mgr ctrl.Manager, o controller.Options) error {
 		namespaceauthorizationrule.Setup,
 		namespacedisasterrecoveryconfig.Setup,
 		namespaceschemagroup.Setup,
+		capacity.Setup,
 		serverfluidrelay.Setup,
 		policyvirtualmachineconfigurationassignment.Setup,
 		hadoopcluster.Setup,
@@ -1895,6 +1897,7 @@ func SetupGated_monolith(mgr ctrl.Manager, o controller.Options) error {
 		namespaceauthorizationrule.SetupGated,
 		namespacedisasterrecoveryconfig.SetupGated,
 		namespaceschemagroup.SetupGated,
+		capacity.SetupGated,
 		serverfluidrelay.SetupGated,
 		policyvirtualmachineconfigurationassignment.SetupGated,
 		hadoopcluster.SetupGated,
@@ -2661,6 +2664,7 @@ func SetupWebhookWithManager_monolith(mgr ctrl.Manager) error {
 		namespaceauthorizationrule.SetupWebhookWithManager,
 		namespacedisasterrecoveryconfig.SetupWebhookWithManager,
 		namespaceschemagroup.SetupWebhookWithManager,
+		capacity.SetupWebhookWithManager,
 		serverfluidrelay.SetupWebhookWithManager,
 		policyvirtualmachineconfigurationassignment.SetupWebhookWithManager,
 		hadoopcluster.SetupWebhookWithManager,
