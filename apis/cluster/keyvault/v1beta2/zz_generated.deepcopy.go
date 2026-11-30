@@ -1971,6 +1971,18 @@ func (in *ManagedHardwareSecurityModuleInitParameters) DeepCopyInto(out *Managed
 			}
 		}
 	}
+	if in.SecurityDomainKeyVaultCertificateIdsRefs != nil {
+		in, out := &in.SecurityDomainKeyVaultCertificateIdsRefs, &out.SecurityDomainKeyVaultCertificateIdsRefs
+		*out = make([]v2.Reference, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
+	if in.SecurityDomainKeyVaultCertificateIdsSelector != nil {
+		in, out := &in.SecurityDomainKeyVaultCertificateIdsSelector, &out.SecurityDomainKeyVaultCertificateIdsSelector
+		*out = new(v2.Selector)
+		(*in).DeepCopyInto(*out)
+	}
 	if in.SecurityDomainQuorum != nil {
 		in, out := &in.SecurityDomainQuorum, &out.SecurityDomainQuorum
 		*out = new(float64)
@@ -2293,6 +2305,18 @@ func (in *ManagedHardwareSecurityModuleParameters) DeepCopyInto(out *ManagedHard
 				**out = **in
 			}
 		}
+	}
+	if in.SecurityDomainKeyVaultCertificateIdsRefs != nil {
+		in, out := &in.SecurityDomainKeyVaultCertificateIdsRefs, &out.SecurityDomainKeyVaultCertificateIdsRefs
+		*out = make([]v2.Reference, len(*in))
+		for i := range *in {
+			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
+	if in.SecurityDomainKeyVaultCertificateIdsSelector != nil {
+		in, out := &in.SecurityDomainKeyVaultCertificateIdsSelector, &out.SecurityDomainKeyVaultCertificateIdsSelector
+		*out = new(v2.Selector)
+		(*in).DeepCopyInto(*out)
 	}
 	if in.SecurityDomainQuorum != nil {
 		in, out := &in.SecurityDomainQuorum, &out.SecurityDomainQuorum

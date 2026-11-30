@@ -1,0 +1,98 @@
+# SPDX-FileCopyrightText: 2025 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleKey
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymodulekey
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: upbound-system
+spec:
+  forProvider:
+    curve: P-521
+    keyOpts:
+    - sign
+    keyType: EC-HSM
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymodulekey
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: upbound-system
+spec:
+  forProvider:
+    adminObjectIds:
+    - ${data.azurerm_client_config.current.object_id}
+    location: ${azurerm_resource_group.example.location}
+    purgeProtectionEnabled: false
+    resourceGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    securityDomainKeyVaultCertificateIdsRefs:
+    - name: cers["1"]
+    - name: cers["2"]
+    - name: cers["3"]
+    securityDomainQuorum: 2
+    skuName: Standard_B1
+    tenantId: ${data.azurerm_client_config.current.tenant_id}
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleRoleAssignment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymodulekey
+  labels:
+    testing.upbound.io/example-name: hsm-crypto-officer
+  name: hsm-crypto-officer
+  namespace: upbound-system
+spec:
+  forProvider:
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    principalIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: azurerm_client_config
+    roleDefinitionIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    scope: /keys
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleRoleAssignment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymodulekey
+  labels:
+    testing.upbound.io/example-name: hsm-crypto-user
+  name: hsm-crypto-user
+  namespace: upbound-system
+spec:
+  forProvider:
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: test
+    principalIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: azurerm_client_config
+    roleDefinitionIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    scope: /keys

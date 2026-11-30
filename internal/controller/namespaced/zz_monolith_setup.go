@@ -411,6 +411,10 @@ import (
 	certificateissuer "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/certificateissuer"
 	keykeyvault "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/key"
 	managedhardwaresecuritymodule "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/managedhardwaresecuritymodule"
+	managedhardwaresecuritymodulekey "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/managedhardwaresecuritymodulekey"
+	managedhardwaresecuritymodulekeyrotationpolicy "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/managedhardwaresecuritymodulekeyrotationpolicy"
+	managedhardwaresecuritymoduleroleassignment "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/managedhardwaresecuritymoduleroleassignment"
+	managedhardwaresecuritymoduleroledefinition "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/managedhardwaresecuritymoduleroledefinition"
 	managedstorageaccount "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/managedstorageaccount"
 	managedstorageaccountsastokendefinition "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/managedstorageaccountsastokendefinition"
 	secret "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/secret"
@@ -1172,6 +1176,10 @@ func Setup_monolith(mgr ctrl.Manager, o controller.Options) error {
 		certificateissuer.Setup,
 		keykeyvault.Setup,
 		managedhardwaresecuritymodule.Setup,
+		managedhardwaresecuritymodulekey.Setup,
+		managedhardwaresecuritymodulekeyrotationpolicy.Setup,
+		managedhardwaresecuritymoduleroleassignment.Setup,
+		managedhardwaresecuritymoduleroledefinition.Setup,
 		managedstorageaccount.Setup,
 		managedstorageaccountsastokendefinition.Setup,
 		secret.Setup,
@@ -1939,6 +1947,10 @@ func SetupGated_monolith(mgr ctrl.Manager, o controller.Options) error {
 		certificateissuer.SetupGated,
 		keykeyvault.SetupGated,
 		managedhardwaresecuritymodule.SetupGated,
+		managedhardwaresecuritymodulekey.SetupGated,
+		managedhardwaresecuritymodulekeyrotationpolicy.SetupGated,
+		managedhardwaresecuritymoduleroleassignment.SetupGated,
+		managedhardwaresecuritymoduleroledefinition.SetupGated,
 		managedstorageaccount.SetupGated,
 		managedstorageaccountsastokendefinition.SetupGated,
 		secret.SetupGated,
@@ -2705,6 +2717,10 @@ func SetupWebhookWithManager_monolith(mgr ctrl.Manager) error {
 		certificateissuer.SetupWebhookWithManager,
 		keykeyvault.SetupWebhookWithManager,
 		managedhardwaresecuritymodule.SetupWebhookWithManager,
+		managedhardwaresecuritymodulekey.SetupWebhookWithManager,
+		managedhardwaresecuritymodulekeyrotationpolicy.SetupWebhookWithManager,
+		managedhardwaresecuritymoduleroleassignment.SetupWebhookWithManager,
+		managedhardwaresecuritymoduleroledefinition.SetupWebhookWithManager,
 		managedstorageaccount.SetupWebhookWithManager,
 		managedstorageaccountsastokendefinition.SetupWebhookWithManager,
 		secret.SetupWebhookWithManager,

@@ -32,7 +32,17 @@ type ManagedHardwareSecurityModuleInitParameters struct {
 	PurgeProtectionEnabled *bool `json:"purgeProtectionEnabled,omitempty" tf:"purge_protection_enabled,omitempty"`
 
 	// A list of KeyVault certificates resource IDs (minimum of three and up to a maximum of 10) to activate this Managed HSM. More information see activate-your-managed-hsm
+	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v3/apis/namespaced/keyvault/v1beta1.Certificate
+	// +crossplane:generate:reference:extractor=github.com/upbound/provider-azure/v3/apis/namespaced/rconfig.ExtractResourceID()
 	SecurityDomainKeyVaultCertificateIds []*string `json:"securityDomainKeyVaultCertificateIds,omitempty" tf:"security_domain_key_vault_certificate_ids,omitempty"`
+
+	// References to Certificate in keyvault to populate securityDomainKeyVaultCertificateIds.
+	// +kubebuilder:validation:Optional
+	SecurityDomainKeyVaultCertificateIdsRefs []v2.NamespacedReference `json:"securityDomainKeyVaultCertificateIdsRefs,omitempty" tf:"-"`
+
+	// Selector for a list of Certificate in keyvault to populate securityDomainKeyVaultCertificateIds.
+	// +kubebuilder:validation:Optional
+	SecurityDomainKeyVaultCertificateIdsSelector *v2.NamespacedSelector `json:"securityDomainKeyVaultCertificateIdsSelector,omitempty" tf:"-"`
 
 	// Specifies the minimum number of shares required to decrypt the security domain for recovery. This is required when security_domain_key_vault_certificate_ids is specified. Valid values are between 2 and 10.
 	SecurityDomainQuorum *float64 `json:"securityDomainQuorum,omitempty" tf:"security_domain_quorum,omitempty"`
@@ -164,8 +174,18 @@ type ManagedHardwareSecurityModuleParameters struct {
 	ResourceGroupNameSelector *v2.NamespacedSelector `json:"resourceGroupNameSelector,omitempty" tf:"-"`
 
 	// A list of KeyVault certificates resource IDs (minimum of three and up to a maximum of 10) to activate this Managed HSM. More information see activate-your-managed-hsm
+	// +crossplane:generate:reference:type=github.com/upbound/provider-azure/v3/apis/namespaced/keyvault/v1beta1.Certificate
+	// +crossplane:generate:reference:extractor=github.com/upbound/provider-azure/v3/apis/namespaced/rconfig.ExtractResourceID()
 	// +kubebuilder:validation:Optional
 	SecurityDomainKeyVaultCertificateIds []*string `json:"securityDomainKeyVaultCertificateIds,omitempty" tf:"security_domain_key_vault_certificate_ids,omitempty"`
+
+	// References to Certificate in keyvault to populate securityDomainKeyVaultCertificateIds.
+	// +kubebuilder:validation:Optional
+	SecurityDomainKeyVaultCertificateIdsRefs []v2.NamespacedReference `json:"securityDomainKeyVaultCertificateIdsRefs,omitempty" tf:"-"`
+
+	// Selector for a list of Certificate in keyvault to populate securityDomainKeyVaultCertificateIds.
+	// +kubebuilder:validation:Optional
+	SecurityDomainKeyVaultCertificateIdsSelector *v2.NamespacedSelector `json:"securityDomainKeyVaultCertificateIdsSelector,omitempty" tf:"-"`
 
 	// Specifies the minimum number of shares required to decrypt the security domain for recovery. This is required when security_domain_key_vault_certificate_ids is specified. Valid values are between 2 and 10.
 	// +kubebuilder:validation:Optional
