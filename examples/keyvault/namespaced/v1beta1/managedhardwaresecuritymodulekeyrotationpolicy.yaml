@@ -1,0 +1,310 @@
+# SPDX-FileCopyrightText: 2026 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleKeyRotationPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymodulekeyrotationpolicy
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+  name: example-key-rotation-policy
+  namespace: upbound-system
+spec:
+  forProvider:
+    expireAfter: P60D
+    managedHsmKeyIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+    timeBeforeExpiry: P30D
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleKey
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymodulekeyrotationpolicy
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+  name: example-rotation-key
+  namespace: upbound-system
+spec:
+  forProvider:
+    keyOpts:
+    - unwrapKey
+    - wrapKey
+    keySize: 2048
+    keyType: RSA-HSM
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleRoleAssignment
+metadata:
+  annotations:
+    crossplane.io/external-name: 1e243909-064c-6ac3-84e9-1c8bf8d6ad23
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymodulekeyrotationpolicy
+    uptest.upbound.io/pre-delete-hook: ../testhooks/delete-managed-hsm-keys.sh
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+  name: example-hsm-rotation-provider-crypto-officer
+  namespace: upbound-system
+spec:
+  forProvider:
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+    principalId: ${data.azurerm_client_config.current.object_id}
+    roleDefinitionId: /Microsoft.KeyVault/providers/Microsoft.Authorization/roleDefinitions/515eb02d-2335-4d2d-92f2-b1cbdf9c3778
+    scope: /keys
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleRoleAssignment
+metadata:
+  annotations:
+    crossplane.io/external-name: 1e243909-064c-6ac3-84e9-1c8bf8d6ad22
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymodulekeyrotationpolicy
+    uptest.upbound.io/pre-delete-hook: ../testhooks/delete-managed-hsm-keys.sh
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+  name: example-hsm-rotation-provider-crypto-user
+  namespace: upbound-system
+spec:
+  forProvider:
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+    principalId: ${data.azurerm_client_config.current.object_id}
+    roleDefinitionId: /Microsoft.KeyVault/providers/Microsoft.Authorization/roleDefinitions/21dbd100-6940-42c2-9190-5d6cb909625b
+    scope: /keys
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymodulekeyrotationpolicy
+    uptest.upbound.io/pre-delete-hook: ../testhooks/delete-managed-hsm-data-plane.sh
+    uptest.upbound.io/timeout: "7200"
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+  name: example-hsm-${Rand.RFC1123Subdomain}
+  namespace: upbound-system
+spec:
+  forProvider:
+    adminObjectIds:
+    - ${data.azurerm_client_config.current.object_id}
+    location: West Europe
+    purgeProtectionEnabled: false
+    resourceGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+    securityDomainKeyVaultCertificateIdsSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+    securityDomainQuorum: 2
+    skuName: Standard_B1
+    softDeleteRetentionDays: 7
+    tenantId: ${data.azurerm_client_config.current.tenant_id}
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: Certificate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymodulekeyrotationpolicy
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+  name: example-hsm-rotation-sd-cert-0
+  namespace: upbound-system
+spec:
+  forProvider:
+    certificatePolicy:
+      issuerParameters:
+        name: Self
+      keyProperties:
+        exportable: true
+        keySize: 2048
+        keyType: RSA
+        reuseKey: true
+      lifetimeAction:
+      - action:
+          actionType: AutoRenew
+        trigger:
+          daysBeforeExpiry: 30
+      secretProperties:
+        contentType: application/x-pkcs12
+      x509CertificateProperties:
+        keyUsage:
+        - cRLSign
+        - dataEncipherment
+        - digitalSignature
+        - keyAgreement
+        - keyCertSign
+        - keyEncipherment
+        subject: CN=example-hsm-security-domain
+        validityInMonths: 12
+    keyVaultIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+    name: example-hsm-rotation-sd-cert-0
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: Certificate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymodulekeyrotationpolicy
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+  name: example-hsm-rotation-sd-cert-1
+  namespace: upbound-system
+spec:
+  forProvider:
+    certificatePolicy:
+      issuerParameters:
+        name: Self
+      keyProperties:
+        exportable: true
+        keySize: 2048
+        keyType: RSA
+        reuseKey: true
+      lifetimeAction:
+      - action:
+          actionType: AutoRenew
+        trigger:
+          daysBeforeExpiry: 30
+      secretProperties:
+        contentType: application/x-pkcs12
+      x509CertificateProperties:
+        keyUsage:
+        - cRLSign
+        - dataEncipherment
+        - digitalSignature
+        - keyAgreement
+        - keyCertSign
+        - keyEncipherment
+        subject: CN=example-hsm-security-domain
+        validityInMonths: 12
+    keyVaultIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+    name: example-hsm-rotation-sd-cert-1
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: Certificate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymodulekeyrotationpolicy
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+  name: example-hsm-rotation-sd-cert-2
+  namespace: upbound-system
+spec:
+  forProvider:
+    certificatePolicy:
+      issuerParameters:
+        name: Self
+      keyProperties:
+        exportable: true
+        keySize: 2048
+        keyType: RSA
+        reuseKey: true
+      lifetimeAction:
+      - action:
+          actionType: AutoRenew
+        trigger:
+          daysBeforeExpiry: 30
+      secretProperties:
+        contentType: application/x-pkcs12
+      x509CertificateProperties:
+        keyUsage:
+        - cRLSign
+        - dataEncipherment
+        - digitalSignature
+        - keyAgreement
+        - keyCertSign
+        - keyEncipherment
+        subject: CN=example-hsm-security-domain
+        validityInMonths: 12
+    keyVaultIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+    name: example-hsm-rotation-sd-cert-2
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: AccessPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymodulekeyrotationpolicy
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+  name: example-hsm-rotation-sd-kv
+  namespace: upbound-system
+spec:
+  forProvider:
+    certificatePermissions:
+    - Create
+    - Delete
+    - Get
+    - List
+    - Purge
+    - Recover
+    - Update
+    keyVaultIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+    objectId: ${data.azurerm_client_config.current.object_id}
+    tenantId: ${data.azurerm_client_config.current.tenant_id}
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta2
+kind: Vault
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymodulekeyrotationpolicy
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+  name: example-sd-${Rand.RFC1123Subdomain}
+  namespace: upbound-system
+spec:
+  forProvider:
+    location: West Europe
+    purgeProtectionEnabled: false
+    rbacAuthorizationEnabled: false
+    resourceGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+    skuName: standard
+    softDeleteRetentionDays: 7
+    tenantId: ${data.azurerm_client_config.current.tenant_id}
+
+---
+
+apiVersion: azure.m.upbound.io/v1beta1
+kind: ResourceGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymodulekeyrotationpolicy
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymodulekeyrotationpolicy
+  name: example-hsm-rotation-resources-${Rand.RFC1123Subdomain}
+  namespace: upbound-system
+spec:
+  forProvider:
+    location: West Europe

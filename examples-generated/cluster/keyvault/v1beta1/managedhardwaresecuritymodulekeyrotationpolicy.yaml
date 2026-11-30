@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2025 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: keyvault.azure.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleKeyRotationPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymodulekeyrotationpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    expireAfter: P60D
+    managedHsmKeyIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    timeBeforeExpiry: P30D
+
+---
+
+apiVersion: keyvault.azure.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleKey
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymodulekeyrotationpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    curve: P-521
+    keyOpts:
+    - sign
+    keyType: EC-HSM
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

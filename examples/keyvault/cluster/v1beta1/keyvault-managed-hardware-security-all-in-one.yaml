@@ -1,0 +1,429 @@
+# SPDX-FileCopyrightText: 2026 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: keyvault.azure.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleRoleAssignment
+metadata:
+  annotations:
+    crossplane.io/external-name: 9b8f3c2a-5d41-4e6f-8a7b-1c2d3e4f5a6b
+    meta.upbound.io/example-id: keyvault/v1beta1/keyvault-managed-hardware-security-all-in-one
+  labels:
+    testing.upbound.io/example-name: example-hsm
+  name: example-hsm-workload-key-reader
+spec:
+  forProvider:
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+    principalIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+    roleDefinitionIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+    scope: /keys
+
+---
+
+apiVersion: keyvault.azure.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleRoleAssignment
+metadata:
+  annotations:
+    crossplane.io/external-name: 4f1a1d3e-6c43-4b0e-9a57-0d4c2b6e8a11
+    meta.upbound.io/example-id: keyvault/v1beta1/keyvault-managed-hardware-security-all-in-one
+  labels:
+    testing.upbound.io/example-name: example-hsm
+  name: example-hsm-workload-rsa-key-encryption-user
+spec:
+  forProvider:
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+    principalIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+    roleDefinitionId: /Microsoft.KeyVault/providers/Microsoft.Authorization/roleDefinitions/33413926-3206-4cdd-b39a-83574fe37a17
+    scope: /keys/example-rsa-key
+
+---
+
+apiVersion: keyvault.azure.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleRoleDefinition
+metadata:
+  annotations:
+    crossplane.io/external-name: 7d206142-bf01-11ed-80bc-00155d61ee9e
+    meta.upbound.io/example-id: keyvault/v1beta1/keyvault-managed-hardware-security-all-in-one
+  labels:
+    testing.upbound.io/example-name: example-hsm
+  name: example-hsm-key-reader
+spec:
+  forProvider:
+    description: Reads keys of the Managed HSM
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+    permission:
+    - dataActions:
+      - Microsoft.KeyVault/managedHsm/keys/read/action
+    roleName: Example Key Reader
+
+---
+
+apiVersion: managedidentity.azure.upbound.io/v1beta1
+kind: UserAssignedIdentity
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/keyvault-managed-hardware-security-all-in-one
+  labels:
+    testing.upbound.io/example-name: example-hsm
+  name: example-hsm-workload
+spec:
+  forProvider:
+    location: West Europe
+    name: example-hsm-workload
+    resourceGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+
+---
+
+apiVersion: keyvault.azure.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleKeyRotationPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/keyvault-managed-hardware-security-all-in-one
+  labels:
+    testing.upbound.io/example-name: example-hsm
+  name: example-rsa-key
+spec:
+  forProvider:
+    expireAfter: P60D
+    managedHsmKeyIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+    timeBeforeExpiry: P30D
+
+---
+
+apiVersion: keyvault.azure.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleKey
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/keyvault-managed-hardware-security-all-in-one
+  labels:
+    testing.upbound.io/example-name: example-hsm
+  name: example-rsa-key
+spec:
+  forProvider:
+    keyOpts:
+    - unwrapKey
+    - wrapKey
+    keySize: 2048
+    keyType: RSA-HSM
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+
+---
+
+apiVersion: keyvault.azure.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleKey
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/keyvault-managed-hardware-security-all-in-one
+  labels:
+    testing.upbound.io/example-name: example-hsm-oct
+  name: example-oct-key
+spec:
+  forProvider:
+    keyOpts:
+    - decrypt
+    - encrypt
+    - unwrapKey
+    - wrapKey
+    keySize: 256
+    keyType: oct-HSM
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+
+---
+
+apiVersion: keyvault.azure.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleKey
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/keyvault-managed-hardware-security-all-in-one
+  labels:
+    testing.upbound.io/example-name: example-hsm-ec
+  name: example-ec-key
+spec:
+  forProvider:
+    curve: P-256
+    keyOpts:
+    - sign
+    - verify
+    keyType: EC-HSM
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+
+---
+
+apiVersion: keyvault.azure.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleRoleAssignment
+metadata:
+  annotations:
+    crossplane.io/external-name: 1e243909-064c-6ac3-84e9-1c8bf8d6ad23
+    meta.upbound.io/example-id: keyvault/v1beta1/keyvault-managed-hardware-security-all-in-one
+    uptest.upbound.io/pre-delete-hook: ../testhooks/delete-managed-hsm-keys.sh
+  labels:
+    testing.upbound.io/example-name: example-hsm
+  name: example-hsm-provider-crypto-officer
+spec:
+  forProvider:
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+    principalId: ${data.azurerm_client_config.current.object_id}
+    roleDefinitionId: /Microsoft.KeyVault/providers/Microsoft.Authorization/roleDefinitions/515eb02d-2335-4d2d-92f2-b1cbdf9c3778
+    scope: /keys
+
+---
+
+apiVersion: keyvault.azure.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleRoleAssignment
+metadata:
+  annotations:
+    crossplane.io/external-name: 1e243909-064c-6ac3-84e9-1c8bf8d6ad22
+    meta.upbound.io/example-id: keyvault/v1beta1/keyvault-managed-hardware-security-all-in-one
+    uptest.upbound.io/pre-delete-hook: ../testhooks/delete-managed-hsm-keys.sh
+  labels:
+    testing.upbound.io/example-name: example-hsm
+  name: example-hsm-provider-crypto-user
+spec:
+  forProvider:
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+    principalId: ${data.azurerm_client_config.current.object_id}
+    roleDefinitionId: /Microsoft.KeyVault/providers/Microsoft.Authorization/roleDefinitions/21dbd100-6940-42c2-9190-5d6cb909625b
+    scope: /keys
+
+---
+
+apiVersion: keyvault.azure.upbound.io/v1beta2
+kind: ManagedHardwareSecurityModule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/keyvault-managed-hardware-security-all-in-one
+    uptest.upbound.io/pre-delete-hook: ../testhooks/delete-managed-hsm-data-plane.sh
+    uptest.upbound.io/timeout: "7200"
+  labels:
+    testing.upbound.io/example-name: example-hsm
+  name: example-hsm-${Rand.RFC1123Subdomain}
+spec:
+  forProvider:
+    adminObjectIds:
+    - ${data.azurerm_client_config.current.object_id}
+    location: West Europe
+    purgeProtectionEnabled: false
+    resourceGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+    securityDomainKeyVaultCertificateIdsSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+    securityDomainQuorum: 2
+    skuName: Standard_B1
+    softDeleteRetentionDays: 7
+    tenantId: ${data.azurerm_client_config.current.tenant_id}
+
+---
+
+apiVersion: keyvault.azure.upbound.io/v1beta2
+kind: Certificate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/keyvault-managed-hardware-security-all-in-one
+  labels:
+    testing.upbound.io/example-name: example-hsm
+  name: example-hsm-sd-cert-0
+spec:
+  forProvider:
+    certificatePolicy:
+      issuerParameters:
+        name: Self
+      keyProperties:
+        exportable: true
+        keySize: 2048
+        keyType: RSA
+        reuseKey: true
+      lifetimeAction:
+      - action:
+          actionType: AutoRenew
+        trigger:
+          daysBeforeExpiry: 30
+      secretProperties:
+        contentType: application/x-pkcs12
+      x509CertificateProperties:
+        keyUsage:
+        - cRLSign
+        - dataEncipherment
+        - digitalSignature
+        - keyAgreement
+        - keyCertSign
+        - keyEncipherment
+        subject: CN=example-hsm-security-domain
+        validityInMonths: 12
+    keyVaultIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+    name: example-hsm-sd-cert-0
+
+---
+
+apiVersion: keyvault.azure.upbound.io/v1beta2
+kind: Certificate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/keyvault-managed-hardware-security-all-in-one
+  labels:
+    testing.upbound.io/example-name: example-hsm
+  name: example-hsm-sd-cert-1
+spec:
+  forProvider:
+    certificatePolicy:
+      issuerParameters:
+        name: Self
+      keyProperties:
+        exportable: true
+        keySize: 2048
+        keyType: RSA
+        reuseKey: true
+      lifetimeAction:
+      - action:
+          actionType: AutoRenew
+        trigger:
+          daysBeforeExpiry: 30
+      secretProperties:
+        contentType: application/x-pkcs12
+      x509CertificateProperties:
+        keyUsage:
+        - cRLSign
+        - dataEncipherment
+        - digitalSignature
+        - keyAgreement
+        - keyCertSign
+        - keyEncipherment
+        subject: CN=example-hsm-security-domain
+        validityInMonths: 12
+    keyVaultIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+    name: example-hsm-sd-cert-1
+
+---
+
+apiVersion: keyvault.azure.upbound.io/v1beta2
+kind: Certificate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/keyvault-managed-hardware-security-all-in-one
+  labels:
+    testing.upbound.io/example-name: example-hsm
+  name: example-hsm-sd-cert-2
+spec:
+  forProvider:
+    certificatePolicy:
+      issuerParameters:
+        name: Self
+      keyProperties:
+        exportable: true
+        keySize: 2048
+        keyType: RSA
+        reuseKey: true
+      lifetimeAction:
+      - action:
+          actionType: AutoRenew
+        trigger:
+          daysBeforeExpiry: 30
+      secretProperties:
+        contentType: application/x-pkcs12
+      x509CertificateProperties:
+        keyUsage:
+        - cRLSign
+        - dataEncipherment
+        - digitalSignature
+        - keyAgreement
+        - keyCertSign
+        - keyEncipherment
+        subject: CN=example-hsm-security-domain
+        validityInMonths: 12
+    keyVaultIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+    name: example-hsm-sd-cert-2
+
+---
+
+apiVersion: keyvault.azure.upbound.io/v1beta1
+kind: AccessPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/keyvault-managed-hardware-security-all-in-one
+  labels:
+    testing.upbound.io/example-name: example-hsm
+  name: example-hsm-sd-kv
+spec:
+  forProvider:
+    certificatePermissions:
+    - Create
+    - Delete
+    - Get
+    - List
+    - Purge
+    - Recover
+    - Update
+    keyVaultIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+    objectId: ${data.azurerm_client_config.current.object_id}
+    tenantId: ${data.azurerm_client_config.current.tenant_id}
+
+---
+
+apiVersion: keyvault.azure.upbound.io/v1beta3
+kind: Vault
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/keyvault-managed-hardware-security-all-in-one
+  labels:
+    testing.upbound.io/example-name: example-hsm
+  name: example-sd-${Rand.RFC1123Subdomain}
+spec:
+  forProvider:
+    location: West Europe
+    purgeProtectionEnabled: false
+    rbacAuthorizationEnabled: false
+    resourceGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-hsm
+    skuName: standard
+    softDeleteRetentionDays: 7
+    tenantId: ${data.azurerm_client_config.current.tenant_id}
+
+---
+
+apiVersion: azure.upbound.io/v1beta1
+kind: ResourceGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/keyvault-managed-hardware-security-all-in-one
+  labels:
+    testing.upbound.io/example-name: example-hsm
+  name: example-hsm-resources-${Rand.RFC1123Subdomain}
+spec:
+  forProvider:
+    location: West Europe

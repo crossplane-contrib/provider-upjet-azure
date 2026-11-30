@@ -1,0 +1,248 @@
+# SPDX-FileCopyrightText: 2026 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleRoleDefinition
+metadata:
+  annotations:
+    crossplane.io/external-name: 7d206142-bf01-11ed-80bc-00155d61ee9e
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymoduleroledefinition
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymoduleroledefinition
+  name: example-key-reader
+  namespace: upbound-system
+spec:
+  forProvider:
+    description: Reads keys of the Managed HSM
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymoduleroledefinition
+    permission:
+    - dataActions:
+      - Microsoft.KeyVault/managedHsm/keys/read/action
+    roleName: Example Key Reader
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymoduleroledefinition
+    uptest.upbound.io/pre-delete-hook: ../testhooks/delete-managed-hsm-data-plane.sh
+    uptest.upbound.io/timeout: "7200"
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymoduleroledefinition
+  name: example-hsm-${Rand.RFC1123Subdomain}
+  namespace: upbound-system
+spec:
+  forProvider:
+    adminObjectIds:
+    - ${data.azurerm_client_config.current.object_id}
+    location: West Europe
+    purgeProtectionEnabled: false
+    resourceGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymoduleroledefinition
+    securityDomainKeyVaultCertificateIdsSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymoduleroledefinition
+    securityDomainQuorum: 2
+    skuName: Standard_B1
+    softDeleteRetentionDays: 7
+    tenantId: ${data.azurerm_client_config.current.tenant_id}
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: Certificate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymoduleroledefinition
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymoduleroledefinition
+  name: example-hsm-definition-sd-cert-0
+  namespace: upbound-system
+spec:
+  forProvider:
+    certificatePolicy:
+      issuerParameters:
+        name: Self
+      keyProperties:
+        exportable: true
+        keySize: 2048
+        keyType: RSA
+        reuseKey: true
+      lifetimeAction:
+      - action:
+          actionType: AutoRenew
+        trigger:
+          daysBeforeExpiry: 30
+      secretProperties:
+        contentType: application/x-pkcs12
+      x509CertificateProperties:
+        keyUsage:
+        - cRLSign
+        - dataEncipherment
+        - digitalSignature
+        - keyAgreement
+        - keyCertSign
+        - keyEncipherment
+        subject: CN=example-hsm-security-domain
+        validityInMonths: 12
+    keyVaultIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymoduleroledefinition
+    name: example-hsm-definition-sd-cert-0
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: Certificate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymoduleroledefinition
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymoduleroledefinition
+  name: example-hsm-definition-sd-cert-1
+  namespace: upbound-system
+spec:
+  forProvider:
+    certificatePolicy:
+      issuerParameters:
+        name: Self
+      keyProperties:
+        exportable: true
+        keySize: 2048
+        keyType: RSA
+        reuseKey: true
+      lifetimeAction:
+      - action:
+          actionType: AutoRenew
+        trigger:
+          daysBeforeExpiry: 30
+      secretProperties:
+        contentType: application/x-pkcs12
+      x509CertificateProperties:
+        keyUsage:
+        - cRLSign
+        - dataEncipherment
+        - digitalSignature
+        - keyAgreement
+        - keyCertSign
+        - keyEncipherment
+        subject: CN=example-hsm-security-domain
+        validityInMonths: 12
+    keyVaultIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymoduleroledefinition
+    name: example-hsm-definition-sd-cert-1
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: Certificate
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymoduleroledefinition
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymoduleroledefinition
+  name: example-hsm-definition-sd-cert-2
+  namespace: upbound-system
+spec:
+  forProvider:
+    certificatePolicy:
+      issuerParameters:
+        name: Self
+      keyProperties:
+        exportable: true
+        keySize: 2048
+        keyType: RSA
+        reuseKey: true
+      lifetimeAction:
+      - action:
+          actionType: AutoRenew
+        trigger:
+          daysBeforeExpiry: 30
+      secretProperties:
+        contentType: application/x-pkcs12
+      x509CertificateProperties:
+        keyUsage:
+        - cRLSign
+        - dataEncipherment
+        - digitalSignature
+        - keyAgreement
+        - keyCertSign
+        - keyEncipherment
+        subject: CN=example-hsm-security-domain
+        validityInMonths: 12
+    keyVaultIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymoduleroledefinition
+    name: example-hsm-definition-sd-cert-2
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: AccessPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymoduleroledefinition
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymoduleroledefinition
+  name: example-hsm-definition-sd-kv
+  namespace: upbound-system
+spec:
+  forProvider:
+    certificatePermissions:
+    - Create
+    - Delete
+    - Get
+    - List
+    - Purge
+    - Recover
+    - Update
+    keyVaultIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymoduleroledefinition
+    objectId: ${data.azurerm_client_config.current.object_id}
+    tenantId: ${data.azurerm_client_config.current.tenant_id}
+
+---
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta2
+kind: Vault
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymoduleroledefinition
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymoduleroledefinition
+  name: example-sd-${Rand.RFC1123Subdomain}
+  namespace: upbound-system
+spec:
+  forProvider:
+    location: West Europe
+    purgeProtectionEnabled: false
+    rbacAuthorizationEnabled: false
+    resourceGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: managedhardwaresecuritymoduleroledefinition
+    skuName: standard
+    softDeleteRetentionDays: 7
+    tenantId: ${data.azurerm_client_config.current.tenant_id}
+
+---
+
+apiVersion: azure.m.upbound.io/v1beta1
+kind: ResourceGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymoduleroledefinition
+  labels:
+    testing.upbound.io/example-name: managedhardwaresecuritymoduleroledefinition
+  name: example-hsm-definition-resources-${Rand.RFC1123Subdomain}
+  namespace: upbound-system
+spec:
+  forProvider:
+    location: West Europe

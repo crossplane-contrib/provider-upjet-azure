@@ -540,11 +540,6 @@ var ExternalNameNotTestedConfigs = map[string]config.ExternalName{
 	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup1/providers/Microsoft.Fabric/capacities/capacity1
 	"azurerm_fabric_capacity": config.TemplatedStringAsIdentifier("name", "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Microsoft.Fabric/capacities/{{ .external_name }}"),
 
-	// keyvault
-	//
-	// https://example-hsm.managedhsm.azure.net/keys/example
-	"azurerm_key_vault_managed_hardware_security_module_key_rotation_policy": config.TemplatedStringAsIdentifier("", "{{ .parameters.managed_hsm_key_id }}"),
-
 	// sql
 	//
 	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mygroup1/providers/Microsoft.Sql/servers/myserver1/jobAgents/myjobagent1/jobs/myjob1

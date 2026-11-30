@@ -52,8 +52,44 @@ func (l *KeyList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this ManagedHardwareSecurityModuleKeyList.
+func (l *ManagedHardwareSecurityModuleKeyList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this ManagedHardwareSecurityModuleKeyRotationPolicyList.
+func (l *ManagedHardwareSecurityModuleKeyRotationPolicyList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this ManagedHardwareSecurityModuleList.
 func (l *ManagedHardwareSecurityModuleList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this ManagedHardwareSecurityModuleRoleAssignmentList.
+func (l *ManagedHardwareSecurityModuleRoleAssignmentList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this ManagedHardwareSecurityModuleRoleDefinitionList.
+func (l *ManagedHardwareSecurityModuleRoleDefinitionList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]

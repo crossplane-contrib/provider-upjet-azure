@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2025 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: keyvault.azure.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleRoleDefinition
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymoduleroledefinition
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: desc foo
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    permission:
+    - dataActions:
+      - Microsoft.KeyVault/managedHsm/keys/read/action
+
+---
+
+apiVersion: keyvault.azure.upbound.io/v1beta2
+kind: ManagedHardwareSecurityModule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymoduleroledefinition
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    active_config:
+    - security_domain_certificate:
+      - ${azurerm_key_vault_certificate.cert[0].id}
+      - ${azurerm_key_vault_certificate.cert[1].id}
+      - ${azurerm_key_vault_certificate.cert[2].id}
+      security_domain_quorum: 2
+    adminObjectIds:
+    - ${data.azurerm_client_config.current.object_id}
+    location: ${azurerm_resource_group.example.location}
+    purgeProtectionEnabled: false
+    resourceGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    skuName: Standard_B1
+    tenantId: ${data.azurerm_client_config.current.tenant_id}
