@@ -13,6 +13,9 @@ func (tr *ManagementGroupPolicyAssignment) Hub() {}
 func (tr *ManagementGroupPolicyExemption) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *ManagementGroupPolicySetDefinition) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *ManagementLock) Hub() {}
 
 // Hub marks this type as a conversion hub.

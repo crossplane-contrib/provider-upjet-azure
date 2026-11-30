@@ -11,6 +11,7 @@ import (
 
 	managementgrouppolicyassignment "github.com/upbound/provider-azure/v3/internal/controller/namespaced/authorization/managementgrouppolicyassignment"
 	managementgrouppolicyexemption "github.com/upbound/provider-azure/v3/internal/controller/namespaced/authorization/managementgrouppolicyexemption"
+	managementgrouppolicysetdefinition "github.com/upbound/provider-azure/v3/internal/controller/namespaced/authorization/managementgrouppolicysetdefinition"
 	managementlock "github.com/upbound/provider-azure/v3/internal/controller/namespaced/authorization/managementlock"
 	pimactiveroleassignment "github.com/upbound/provider-azure/v3/internal/controller/namespaced/authorization/pimactiveroleassignment"
 	pimeligibleroleassignment "github.com/upbound/provider-azure/v3/internal/controller/namespaced/authorization/pimeligibleroleassignment"
@@ -34,6 +35,7 @@ func Setup_authorization(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
 		managementgrouppolicyassignment.Setup,
 		managementgrouppolicyexemption.Setup,
+		managementgrouppolicysetdefinition.Setup,
 		managementlock.Setup,
 		pimactiveroleassignment.Setup,
 		pimeligibleroleassignment.Setup,
@@ -63,6 +65,7 @@ func SetupGated_authorization(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
 		managementgrouppolicyassignment.SetupGated,
 		managementgrouppolicyexemption.SetupGated,
+		managementgrouppolicysetdefinition.SetupGated,
 		managementlock.SetupGated,
 		pimactiveroleassignment.SetupGated,
 		pimeligibleroleassignment.SetupGated,
@@ -91,6 +94,7 @@ func SetupWebhookWithManager_authorization(mgr ctrl.Manager) error {
 	for _, setup := range []func(ctrl.Manager) error{
 		managementgrouppolicyassignment.SetupWebhookWithManager,
 		managementgrouppolicyexemption.SetupWebhookWithManager,
+		managementgrouppolicysetdefinition.SetupWebhookWithManager,
 		managementlock.SetupWebhookWithManager,
 		pimactiveroleassignment.SetupWebhookWithManager,
 		pimeligibleroleassignment.SetupWebhookWithManager,
