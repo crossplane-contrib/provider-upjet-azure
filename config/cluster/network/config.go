@@ -651,6 +651,19 @@ func Configure(p *config.Provider) {
 				Required: ptr.To(false),
 			},
 		})
+		// service_endpoint_policy_ids schema element options.
+		r.SchemaElementOptions.SetInitProviderOverrides("service_endpoint_policy_ids", &config.InitProviderOverrides{
+			// remove `,omitempty` from spec.initProvider.serviceEndpointPolicyIds
+			// struct tags.
+			TagOverrides: config.TagOverrides{
+				TFTag:   structtag.MustParseTF(``),
+				JSONTag: structtag.MustParseTF(``),
+			},
+			// mark spec.initProvider.serviceEndpointPolicyIds as optional.
+			KubebuilderOptions: &kubebuilder.Options{
+				Required: ptr.To(false),
+			},
+		})
 	})
 
 	p.AddResourceConfigurator("azurerm_subnet_nat_gateway_association", func(r *config.Resource) {

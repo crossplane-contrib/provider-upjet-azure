@@ -128,8 +128,9 @@ type SubnetInitParameters struct {
 	PrivateLinkServiceNetworkPoliciesEnabled *bool `json:"privateLinkServiceNetworkPoliciesEnabled,omitempty" tf:"private_link_service_network_policies_enabled,omitempty"`
 
 	// The list of IDs of Service Endpoint Policies to associate with the subnet.
+	// +kubebuilder:validation:Optional
 	// +listType=set
-	ServiceEndpointPolicyIds []*string `json:"serviceEndpointPolicyIds,omitempty" tf:"service_endpoint_policy_ids,omitempty"`
+	ServiceEndpointPolicyIds []*string `json:"serviceEndpointPolicyIds" tf:"service_endpoint_policy_ids"`
 
 	// The list of Service endpoints to associate with the subnet. Possible values include: Microsoft.AzureActiveDirectory, Microsoft.AzureCosmosDB, Microsoft.ContainerRegistry, Microsoft.EventHub, Microsoft.KeyVault, Microsoft.ServiceBus, Microsoft.Sql, Microsoft.Storage, Microsoft.Storage.Global and Microsoft.Web.
 	// +kubebuilder:validation:Optional
