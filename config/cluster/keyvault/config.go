@@ -135,7 +135,7 @@ func Configure(p *config.Provider) {
 // Terraform provider reads key_size back only from the RSA modulus, so the
 // observed value of an oct-HSM key is always 0, and key_size is ForceNew.
 func ignoreUnreadOctHSMKeySize(diff *terraform.InstanceDiff, state *terraform.InstanceState, _ *terraform.ResourceConfig) (*terraform.InstanceDiff, error) {
-	if diff == nil || state == nil || state.Attributes["key_type"] != "oct-HSM" {
+	if diff == nil || diff.Empty() || diff.Destroy || diff.Attributes == nil || state == nil || state.Empty() || state.Attributes["key_type"] != "oct-HSM" {
 		return diff, nil
 	}
 	if keySize, ok := diff.Attributes["key_size"]; ok && keySize.Old == "0" {
