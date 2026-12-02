@@ -6,6 +6,7 @@ package keyvault
 
 import (
 	"github.com/crossplane/upjet/v2/pkg/config"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/terraform"
 
 	"github.com/upbound/provider-azure/v3/apis/namespaced/rconfig"
 	"github.com/upbound/provider-azure/v3/config/namespaced/common"
@@ -84,4 +85,61 @@ func Configure(p *config.Provider) {
 		r.ControllerReconcileVersion = r.Version //nolint:staticcheck // upjet does not default it at runtime
 		common.DeprecateVersionForAzureRMV5(r, "v1beta1")
 	})
+
+	p.AddResourceConfigurator("azurerm_key_vault_managed_hardware_security_module", func(r *config.Resource) {
+		r.References["security_domain_key_vault_certificate_ids"] = config.Reference{
+			TerraformName: "azurerm_key_vault_certificate",
+			Extractor:     rconfig.ExtractResourceIDFuncPath,
+		}
+	})
+
+	p.AddResourceConfigurator("azurerm_key_vault_managed_hardware_security_module_key", func(r *config.Resource) {
+		r.References["managed_hsm_id"] = config.Reference{
+			TerraformName: "azurerm_key_vault_managed_hardware_security_module",
+			Extractor:     rconfig.ExtractResourceIDFuncPath,
+		}
+		r.TerraformCustomDiff = ignoreUnreadOctHSMKeySize
+	})
+
+	p.AddResourceConfigurator("azurerm_key_vault_managed_hardware_security_module_key_rotation_policy", func(r *config.Resource) {
+		r.References["managed_hsm_key_id"] = config.Reference{
+			TerraformName: "azurerm_key_vault_managed_hardware_security_module_key",
+			Extractor:     rconfig.ExtractResourceIDFuncPath,
+		}
+	})
+
+	p.AddResourceConfigurator("azurerm_key_vault_managed_hardware_security_module_role_definition", func(r *config.Resource) {
+		r.References["managed_hsm_id"] = config.Reference{
+			TerraformName: "azurerm_key_vault_managed_hardware_security_module",
+			Extractor:     rconfig.ExtractResourceIDFuncPath,
+		}
+	})
+
+	p.AddResourceConfigurator("azurerm_key_vault_managed_hardware_security_module_role_assignment", func(r *config.Resource) {
+		r.References["managed_hsm_id"] = config.Reference{
+			TerraformName: "azurerm_key_vault_managed_hardware_security_module",
+			Extractor:     rconfig.ExtractResourceIDFuncPath,
+		}
+		r.References["role_definition_id"] = config.Reference{
+			TerraformName: "azurerm_key_vault_managed_hardware_security_module_role_definition",
+			Extractor:     `github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("resource_manager_id",true)`,
+		}
+		r.References["principal_id"] = config.Reference{
+			TerraformName: "azurerm_user_assigned_identity",
+			Extractor:     `github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("principal_id",true)`,
+		}
+	})
+}
+
+// ignoreUnreadOctHSMKeySize drops the key_size diff of an oct-HSM key: the
+// Terraform provider reads key_size back only from the RSA modulus, so the
+// observed value of an oct-HSM key is always 0, and key_size is ForceNew.
+func ignoreUnreadOctHSMKeySize(diff *terraform.InstanceDiff, state *terraform.InstanceState, _ *terraform.ResourceConfig) (*terraform.InstanceDiff, error) {
+	if diff == nil || diff.Empty() || diff.Destroy || diff.Attributes == nil || state == nil || state.Empty() || state.Attributes["key_type"] != "oct-HSM" {
+		return diff, nil
+	}
+	if keySize, ok := diff.Attributes["key_size"]; ok && keySize.Old == "0" {
+		delete(diff.Attributes, "key_size")
+	}
+	return diff, nil
 }

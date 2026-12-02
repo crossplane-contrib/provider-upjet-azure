@@ -103,6 +103,7 @@ jobs:
           SKIP_LINTER_ANALYSIS: false
           RUN_BUILDTAGGER: true
           GOGC: "50"
+          GOMEMLIMIT: 54GiB
         run: make lint
 
   check-diff:

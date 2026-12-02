@@ -161,6 +161,38 @@ func (mg *ManagementGroupPolicyExemption) ResolveReferences(ctx context.Context,
 	return nil
 }
 
+// ResolveReferences of this ManagementGroupPolicySetDefinition.
+func (mg *ManagementGroupPolicySetDefinition) ResolveReferences(ctx context.Context, c client.Reader) error {
+	var m xpresource.Managed
+	var l xpresource.ManagedList
+	r := reference.NewAPIResolver(c, mg)
+
+	var rsp reference.ResolutionResponse
+	var err error
+	{
+		m, l, err = apisresolver.GetManagedResource("management.azure.upbound.io", "v1beta1", "ManagementGroup", "ManagementGroupList")
+		if err != nil {
+			return errors.Wrap(err, "failed to get the reference target managed resource and its list for reference resolution")
+		}
+
+		rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+			CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ManagementGroupID),
+			Extract:      resource.ExtractResourceID(),
+			Namespace:    mg.GetNamespace(),
+			Reference:    mg.Spec.ForProvider.ManagementGroupIDRef,
+			Selector:     mg.Spec.ForProvider.ManagementGroupIDSelector,
+			To:           reference.To{List: l, Managed: m},
+		})
+	}
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.ManagementGroupID")
+	}
+	mg.Spec.ForProvider.ManagementGroupID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ManagementGroupIDRef = rsp.ResolvedReference
+
+	return nil
+}
+
 // ResolveReferences of this ManagementLock.
 func (mg *ManagementLock) ResolveReferences(ctx context.Context, c client.Reader) error {
 	var m xpresource.Managed

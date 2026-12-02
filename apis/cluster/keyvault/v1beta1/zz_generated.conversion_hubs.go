@@ -13,6 +13,18 @@ func (tr *AccessPolicy) Hub() {}
 func (tr *CertificateIssuer) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *ManagedHardwareSecurityModuleKey) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedHardwareSecurityModuleKeyRotationPolicy) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedHardwareSecurityModuleRoleAssignment) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ManagedHardwareSecurityModuleRoleDefinition) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *ManagedStorageAccount) Hub() {}
 
 // Hub marks this type as a conversion hub.

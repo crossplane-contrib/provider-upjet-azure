@@ -84,6 +84,7 @@ import (
 	provider "github.com/upbound/provider-azure/v3/internal/controller/namespaced/attestation/provider"
 	managementgrouppolicyassignment "github.com/upbound/provider-azure/v3/internal/controller/namespaced/authorization/managementgrouppolicyassignment"
 	managementgrouppolicyexemption "github.com/upbound/provider-azure/v3/internal/controller/namespaced/authorization/managementgrouppolicyexemption"
+	managementgrouppolicysetdefinition "github.com/upbound/provider-azure/v3/internal/controller/namespaced/authorization/managementgrouppolicysetdefinition"
 	managementlock "github.com/upbound/provider-azure/v3/internal/controller/namespaced/authorization/managementlock"
 	pimactiveroleassignment "github.com/upbound/provider-azure/v3/internal/controller/namespaced/authorization/pimactiveroleassignment"
 	pimeligibleroleassignment "github.com/upbound/provider-azure/v3/internal/controller/namespaced/authorization/pimeligibleroleassignment"
@@ -367,6 +368,7 @@ import (
 	namespaceauthorizationrule "github.com/upbound/provider-azure/v3/internal/controller/namespaced/eventhub/namespaceauthorizationrule"
 	namespacedisasterrecoveryconfig "github.com/upbound/provider-azure/v3/internal/controller/namespaced/eventhub/namespacedisasterrecoveryconfig"
 	namespaceschemagroup "github.com/upbound/provider-azure/v3/internal/controller/namespaced/eventhub/namespaceschemagroup"
+	capacity "github.com/upbound/provider-azure/v3/internal/controller/namespaced/fabric/capacity"
 	serverfluidrelay "github.com/upbound/provider-azure/v3/internal/controller/namespaced/fluidrelay/server"
 	policyvirtualmachineconfigurationassignment "github.com/upbound/provider-azure/v3/internal/controller/namespaced/guestconfiguration/policyvirtualmachineconfigurationassignment"
 	hadoopcluster "github.com/upbound/provider-azure/v3/internal/controller/namespaced/hdinsight/hadoopcluster"
@@ -411,6 +413,10 @@ import (
 	certificateissuer "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/certificateissuer"
 	keykeyvault "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/key"
 	managedhardwaresecuritymodule "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/managedhardwaresecuritymodule"
+	managedhardwaresecuritymodulekey "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/managedhardwaresecuritymodulekey"
+	managedhardwaresecuritymodulekeyrotationpolicy "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/managedhardwaresecuritymodulekeyrotationpolicy"
+	managedhardwaresecuritymoduleroleassignment "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/managedhardwaresecuritymoduleroleassignment"
+	managedhardwaresecuritymoduleroledefinition "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/managedhardwaresecuritymoduleroledefinition"
 	managedstorageaccount "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/managedstorageaccount"
 	managedstorageaccountsastokendefinition "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/managedstorageaccountsastokendefinition"
 	secret "github.com/upbound/provider-azure/v3/internal/controller/namespaced/keyvault/secret"
@@ -845,6 +851,7 @@ func Setup_monolith(mgr ctrl.Manager, o controller.Options) error {
 		provider.Setup,
 		managementgrouppolicyassignment.Setup,
 		managementgrouppolicyexemption.Setup,
+		managementgrouppolicysetdefinition.Setup,
 		managementlock.Setup,
 		pimactiveroleassignment.Setup,
 		pimeligibleroleassignment.Setup,
@@ -1128,6 +1135,7 @@ func Setup_monolith(mgr ctrl.Manager, o controller.Options) error {
 		namespaceauthorizationrule.Setup,
 		namespacedisasterrecoveryconfig.Setup,
 		namespaceschemagroup.Setup,
+		capacity.Setup,
 		serverfluidrelay.Setup,
 		policyvirtualmachineconfigurationassignment.Setup,
 		hadoopcluster.Setup,
@@ -1172,6 +1180,10 @@ func Setup_monolith(mgr ctrl.Manager, o controller.Options) error {
 		certificateissuer.Setup,
 		keykeyvault.Setup,
 		managedhardwaresecuritymodule.Setup,
+		managedhardwaresecuritymodulekey.Setup,
+		managedhardwaresecuritymodulekeyrotationpolicy.Setup,
+		managedhardwaresecuritymoduleroleassignment.Setup,
+		managedhardwaresecuritymoduleroledefinition.Setup,
 		managedstorageaccount.Setup,
 		managedstorageaccountsastokendefinition.Setup,
 		secret.Setup,
@@ -1612,6 +1624,7 @@ func SetupGated_monolith(mgr ctrl.Manager, o controller.Options) error {
 		provider.SetupGated,
 		managementgrouppolicyassignment.SetupGated,
 		managementgrouppolicyexemption.SetupGated,
+		managementgrouppolicysetdefinition.SetupGated,
 		managementlock.SetupGated,
 		pimactiveroleassignment.SetupGated,
 		pimeligibleroleassignment.SetupGated,
@@ -1895,6 +1908,7 @@ func SetupGated_monolith(mgr ctrl.Manager, o controller.Options) error {
 		namespaceauthorizationrule.SetupGated,
 		namespacedisasterrecoveryconfig.SetupGated,
 		namespaceschemagroup.SetupGated,
+		capacity.SetupGated,
 		serverfluidrelay.SetupGated,
 		policyvirtualmachineconfigurationassignment.SetupGated,
 		hadoopcluster.SetupGated,
@@ -1939,6 +1953,10 @@ func SetupGated_monolith(mgr ctrl.Manager, o controller.Options) error {
 		certificateissuer.SetupGated,
 		keykeyvault.SetupGated,
 		managedhardwaresecuritymodule.SetupGated,
+		managedhardwaresecuritymodulekey.SetupGated,
+		managedhardwaresecuritymodulekeyrotationpolicy.SetupGated,
+		managedhardwaresecuritymoduleroleassignment.SetupGated,
+		managedhardwaresecuritymoduleroledefinition.SetupGated,
 		managedstorageaccount.SetupGated,
 		managedstorageaccountsastokendefinition.SetupGated,
 		secret.SetupGated,
@@ -2378,6 +2396,7 @@ func SetupWebhookWithManager_monolith(mgr ctrl.Manager) error {
 		provider.SetupWebhookWithManager,
 		managementgrouppolicyassignment.SetupWebhookWithManager,
 		managementgrouppolicyexemption.SetupWebhookWithManager,
+		managementgrouppolicysetdefinition.SetupWebhookWithManager,
 		managementlock.SetupWebhookWithManager,
 		pimactiveroleassignment.SetupWebhookWithManager,
 		pimeligibleroleassignment.SetupWebhookWithManager,
@@ -2661,6 +2680,7 @@ func SetupWebhookWithManager_monolith(mgr ctrl.Manager) error {
 		namespaceauthorizationrule.SetupWebhookWithManager,
 		namespacedisasterrecoveryconfig.SetupWebhookWithManager,
 		namespaceschemagroup.SetupWebhookWithManager,
+		capacity.SetupWebhookWithManager,
 		serverfluidrelay.SetupWebhookWithManager,
 		policyvirtualmachineconfigurationassignment.SetupWebhookWithManager,
 		hadoopcluster.SetupWebhookWithManager,
@@ -2705,6 +2725,10 @@ func SetupWebhookWithManager_monolith(mgr ctrl.Manager) error {
 		certificateissuer.SetupWebhookWithManager,
 		keykeyvault.SetupWebhookWithManager,
 		managedhardwaresecuritymodule.SetupWebhookWithManager,
+		managedhardwaresecuritymodulekey.SetupWebhookWithManager,
+		managedhardwaresecuritymodulekeyrotationpolicy.SetupWebhookWithManager,
+		managedhardwaresecuritymoduleroleassignment.SetupWebhookWithManager,
+		managedhardwaresecuritymoduleroledefinition.SetupWebhookWithManager,
 		managedstorageaccount.SetupWebhookWithManager,
 		managedstorageaccountsastokendefinition.SetupWebhookWithManager,
 		secret.SetupWebhookWithManager,

@@ -157,6 +157,206 @@ func (mg *CertificateIssuer) SetWriteConnectionSecretToReference(r *xpv2.SecretR
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
+// GetCondition of this ManagedHardwareSecurityModuleKey.
+func (mg *ManagedHardwareSecurityModuleKey) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedHardwareSecurityModuleKey.
+func (mg *ManagedHardwareSecurityModuleKey) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedHardwareSecurityModuleKey.
+func (mg *ManagedHardwareSecurityModuleKey) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedHardwareSecurityModuleKey.
+func (mg *ManagedHardwareSecurityModuleKey) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedHardwareSecurityModuleKey.
+func (mg *ManagedHardwareSecurityModuleKey) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedHardwareSecurityModuleKey.
+func (mg *ManagedHardwareSecurityModuleKey) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedHardwareSecurityModuleKey.
+func (mg *ManagedHardwareSecurityModuleKey) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedHardwareSecurityModuleKey.
+func (mg *ManagedHardwareSecurityModuleKey) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedHardwareSecurityModuleKey.
+func (mg *ManagedHardwareSecurityModuleKey) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedHardwareSecurityModuleKey.
+func (mg *ManagedHardwareSecurityModuleKey) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedHardwareSecurityModuleKeyRotationPolicy.
+func (mg *ManagedHardwareSecurityModuleKeyRotationPolicy) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedHardwareSecurityModuleKeyRotationPolicy.
+func (mg *ManagedHardwareSecurityModuleKeyRotationPolicy) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedHardwareSecurityModuleKeyRotationPolicy.
+func (mg *ManagedHardwareSecurityModuleKeyRotationPolicy) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedHardwareSecurityModuleKeyRotationPolicy.
+func (mg *ManagedHardwareSecurityModuleKeyRotationPolicy) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedHardwareSecurityModuleKeyRotationPolicy.
+func (mg *ManagedHardwareSecurityModuleKeyRotationPolicy) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedHardwareSecurityModuleKeyRotationPolicy.
+func (mg *ManagedHardwareSecurityModuleKeyRotationPolicy) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedHardwareSecurityModuleKeyRotationPolicy.
+func (mg *ManagedHardwareSecurityModuleKeyRotationPolicy) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedHardwareSecurityModuleKeyRotationPolicy.
+func (mg *ManagedHardwareSecurityModuleKeyRotationPolicy) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedHardwareSecurityModuleKeyRotationPolicy.
+func (mg *ManagedHardwareSecurityModuleKeyRotationPolicy) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedHardwareSecurityModuleKeyRotationPolicy.
+func (mg *ManagedHardwareSecurityModuleKeyRotationPolicy) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedHardwareSecurityModuleRoleAssignment.
+func (mg *ManagedHardwareSecurityModuleRoleAssignment) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedHardwareSecurityModuleRoleAssignment.
+func (mg *ManagedHardwareSecurityModuleRoleAssignment) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedHardwareSecurityModuleRoleAssignment.
+func (mg *ManagedHardwareSecurityModuleRoleAssignment) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedHardwareSecurityModuleRoleAssignment.
+func (mg *ManagedHardwareSecurityModuleRoleAssignment) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedHardwareSecurityModuleRoleAssignment.
+func (mg *ManagedHardwareSecurityModuleRoleAssignment) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedHardwareSecurityModuleRoleAssignment.
+func (mg *ManagedHardwareSecurityModuleRoleAssignment) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedHardwareSecurityModuleRoleAssignment.
+func (mg *ManagedHardwareSecurityModuleRoleAssignment) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedHardwareSecurityModuleRoleAssignment.
+func (mg *ManagedHardwareSecurityModuleRoleAssignment) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedHardwareSecurityModuleRoleAssignment.
+func (mg *ManagedHardwareSecurityModuleRoleAssignment) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedHardwareSecurityModuleRoleAssignment.
+func (mg *ManagedHardwareSecurityModuleRoleAssignment) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this ManagedHardwareSecurityModuleRoleDefinition.
+func (mg *ManagedHardwareSecurityModuleRoleDefinition) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this ManagedHardwareSecurityModuleRoleDefinition.
+func (mg *ManagedHardwareSecurityModuleRoleDefinition) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this ManagedHardwareSecurityModuleRoleDefinition.
+func (mg *ManagedHardwareSecurityModuleRoleDefinition) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this ManagedHardwareSecurityModuleRoleDefinition.
+func (mg *ManagedHardwareSecurityModuleRoleDefinition) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this ManagedHardwareSecurityModuleRoleDefinition.
+func (mg *ManagedHardwareSecurityModuleRoleDefinition) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this ManagedHardwareSecurityModuleRoleDefinition.
+func (mg *ManagedHardwareSecurityModuleRoleDefinition) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this ManagedHardwareSecurityModuleRoleDefinition.
+func (mg *ManagedHardwareSecurityModuleRoleDefinition) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this ManagedHardwareSecurityModuleRoleDefinition.
+func (mg *ManagedHardwareSecurityModuleRoleDefinition) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this ManagedHardwareSecurityModuleRoleDefinition.
+func (mg *ManagedHardwareSecurityModuleRoleDefinition) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this ManagedHardwareSecurityModuleRoleDefinition.
+func (mg *ManagedHardwareSecurityModuleRoleDefinition) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
 // GetCondition of this ManagedStorageAccount.
 func (mg *ManagedStorageAccount) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)

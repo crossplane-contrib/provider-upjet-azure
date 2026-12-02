@@ -152,6 +152,8 @@ var TerraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	"azurerm_management_group_policy_assignment": config.TemplatedStringAsIdentifier("name", "{{ .parameters.management_group_id }}/providers/Microsoft.Authorization/policyAssignments/{{ .external_name }}"),
 	// /providers/Microsoft.Management/managementGroups/group1/providers/Microsoft.Authorization/policyExemptions/exemption1
 	"azurerm_management_group_policy_exemption": config.TemplatedStringAsIdentifier("name", "{{ .parameters.management_group_id }}/providers/Microsoft.Authorization/policyExemptions/{{ .external_name }}"),
+	// /providers/Microsoft.Management/managementGroups/0000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/policySetDefinitions/policySetDefinitionName
+	"azurerm_management_group_policy_set_definition": config.TemplatedStringAsIdentifier("name", "{{ .parameters.management_group_id }}/providers/Microsoft.Authorization/policySetDefinitions/{{ .external_name }}"),
 	// Policy Remediations can be imported using the resource id
 	"azurerm_role_assignment": config.IdentifierFromProvider,
 	// An existing Kubernetes Cluster Trusted Access Role Binding can be imported into Terraform using the resource id
@@ -401,6 +403,14 @@ var TerraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	"azurerm_key_vault_managed_storage_account_sas_token_definition": config.TemplatedStringAsIdentifier("name", "{{ .parameters.managed_storage_account_id }}/sas/{{ .external_name }}"),
 	"azurerm_key_vault_managed_hardware_security_module":             config.TemplatedStringAsIdentifier("name", "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Microsoft.KeyVault/managedHSMs/{{ .external_name }}"),
 	"azurerm_key_vault_access_policy":                                keyVaultAccessPolicy(),
+	// https://example-hsm.managedhsm.azure.net/keys/example
+	"azurerm_key_vault_managed_hardware_security_module_key": managedHSMKeyExternalName(),
+	// https://example-hsm.managedhsm.azure.net/keys/example
+	"azurerm_key_vault_managed_hardware_security_module_key_rotation_policy": config.TemplatedStringAsIdentifier("", "{{ .parameters.managed_hsm_key_id }}"),
+	// https://example-hsm.managedhsm.azure.net//keys/example/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000000
+	"azurerm_key_vault_managed_hardware_security_module_role_assignment": managedHSMAuthorizationExternalName("roleAssignments", "scope"),
+	// https://example-hsm.managedhsm.azure.net///providers/Microsoft.Authorization/roleDefinitions/00000000-0000-0000-0000-000000000000
+	"azurerm_key_vault_managed_hardware_security_module_role_definition": managedHSMAuthorizationExternalName("roleDefinitions", ""),
 	// Key Vault Certificate Contacts can be imported using the resource id
 	// https://example-keyvault.vault.azure.net/certificates/contacts
 	"azurerm_key_vault_certificate_contacts": config.IdentifierFromProvider,
@@ -1974,6 +1984,11 @@ var TerraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	"azurerm_oracle_autonomous_database_clone_from_backup": config.TemplatedStringAsIdentifier("name", "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Oracle.Database/autonomousDatabases/{{ .external_name }}"),
 	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Oracle.Database/autonomousDatabases/example
 	"azurerm_oracle_autonomous_database_clone_from_database": config.TemplatedStringAsIdentifier("name", "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Oracle.Database/autonomousDatabases/{{ .external_name }}"),
+
+	// fabric
+	//
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup1/providers/Microsoft.Fabric/capacities/capacity1
+	"azurerm_fabric_capacity": config.TemplatedStringAsIdentifier("name", "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Microsoft.Fabric/capacities/{{ .external_name }}"),
 }
 
 var CLIReconciledExternalNameConfigs = map[string]config.ExternalName{}
@@ -1994,34 +2009,90 @@ var keyVaultSuffixByEnvironment = map[string]string{
 	"german":       "vault.microsoftazure.de", // legacy: Azure Germany retired Oct 2021
 }
 
+// managedHSMSuffixByEnvironment maps Azure environment names to Managed HSM endpoint suffixes.
+var managedHSMSuffixByEnvironment = map[string]string{
+	"public":       "managedhsm.azure.net",
+	"usgovernment": "managedhsm.usgovcloudapi.net",
+	"china":        "managedhsm.azure.cn",
+}
+
 func getStorageSuffix(terraformProviderConfig map[string]interface{}) string {
-	conf, ok := terraformProviderConfig["configuration"].(terraform.ProviderConfiguration)
-	if !ok {
-		return storageSuffixByEnvironment["public"]
-	}
-	env, ok := conf["environment"].(string)
-	if !ok || env == "" {
-		return storageSuffixByEnvironment["public"]
-	}
-	if suffix, exists := storageSuffixByEnvironment[strings.ToLower(env)]; exists {
-		return suffix
-	}
-	return storageSuffixByEnvironment["public"]
+	return getEnvironmentSuffix(terraformProviderConfig, storageSuffixByEnvironment)
 }
 
 func getKeyVaultSuffix(terraformProviderConfig map[string]interface{}) string {
+	return getEnvironmentSuffix(terraformProviderConfig, keyVaultSuffixByEnvironment)
+}
+
+func getManagedHSMSuffix(terraformProviderConfig map[string]interface{}) string {
+	return getEnvironmentSuffix(terraformProviderConfig, managedHSMSuffixByEnvironment)
+}
+
+func getEnvironmentSuffix(terraformProviderConfig map[string]interface{}, suffixByEnvironment map[string]string) string {
 	conf, ok := terraformProviderConfig["configuration"].(terraform.ProviderConfiguration)
 	if !ok {
-		return keyVaultSuffixByEnvironment["public"]
+		return suffixByEnvironment["public"]
 	}
 	env, ok := conf["environment"].(string)
 	if !ok || env == "" {
-		return keyVaultSuffixByEnvironment["public"]
+		return suffixByEnvironment["public"]
 	}
-	if suffix, exists := keyVaultSuffixByEnvironment[strings.ToLower(env)]; exists {
+	if suffix, exists := suffixByEnvironment[strings.ToLower(env)]; exists {
 		return suffix
 	}
-	return keyVaultSuffixByEnvironment["public"]
+	return suffixByEnvironment["public"]
+}
+
+// managedHSMBaseURL returns the data plane endpoint of the Managed HSM
+// referenced by the managed_hsm_id parameter, e.g.
+// https://example-hsm.managedhsm.azure.net
+func managedHSMBaseURL(parameters map[string]interface{}, terraformProviderConfig map[string]interface{}) (string, error) {
+	managedHSMID, ok := parameters["managed_hsm_id"].(string)
+	if !ok || managedHSMID == "" {
+		return "", errors.New("cannot get managed_hsm_id")
+	}
+	words := strings.Split(managedHSMID, "/")
+	return fmt.Sprintf("https://%s.%s", words[len(words)-1], getManagedHSMSuffix(terraformProviderConfig)), nil
+}
+
+// managedHSMKeyExternalName uses the key name as the external name and
+// builds the versionless data plane key ID from managed_hsm_id.
+func managedHSMKeyExternalName() config.ExternalName {
+	e := config.NameAsIdentifier
+	e.GetExternalNameFn = getResourceNameFromIDURLFn(1)
+	e.GetIDFn = func(_ context.Context, externalName string, parameters map[string]interface{}, terraformProviderConfig map[string]interface{}) (string, error) {
+		baseURL, err := managedHSMBaseURL(parameters, terraformProviderConfig)
+		if err != nil {
+			return "", err
+		}
+		return fmt.Sprintf("%s/keys/%s", baseURL, externalName), nil
+	}
+	return e
+}
+
+// managedHSMAuthorizationExternalName uses the role assignment or role
+// definition name (a caller chosen UUID) as the external name and builds the
+// data plane ID, which embeds the scope:
+// https://<hsm>.<suffix>/<scope>/providers/Microsoft.Authorization/<collection>/<name>
+// An empty scopeParameter means the global scope "/".
+func managedHSMAuthorizationExternalName(collection, scopeParameter string) config.ExternalName {
+	e := config.NameAsIdentifier
+	e.GetExternalNameFn = getResourceNameFromIDURLFn(1)
+	e.GetIDFn = func(_ context.Context, externalName string, parameters map[string]interface{}, terraformProviderConfig map[string]interface{}) (string, error) {
+		baseURL, err := managedHSMBaseURL(parameters, terraformProviderConfig)
+		if err != nil {
+			return "", err
+		}
+		scope := "/"
+		if scopeParameter != "" {
+			scope, _ = parameters[scopeParameter].(string)
+			if scope == "" {
+				return "", errors.Errorf("cannot get %s", scopeParameter)
+			}
+		}
+		return fmt.Sprintf("%s/%s/providers/Microsoft.Authorization/%s/%s", baseURL, scope, collection, externalName), nil
+	}
+	return e
 }
 
 func keyVaultURLIDConf(resourceType string) config.ExternalName {

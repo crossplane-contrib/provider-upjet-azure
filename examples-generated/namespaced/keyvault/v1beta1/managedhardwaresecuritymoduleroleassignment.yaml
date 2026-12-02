@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2025 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: keyvault.azure.m.upbound.io/v1beta1
+kind: ManagedHardwareSecurityModuleRoleAssignment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: keyvault/v1beta1/managedhardwaresecuritymoduleroleassignment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: upbound-system
+spec:
+  forProvider:
+    managedHsmIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    principalIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: azurerm_client_config
+    roleDefinitionIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: azurerm_key_vault_managed_hardware_security_module_role_definition
+    scope: ${data.azurerm_key_vault_managed_hardware_security_module_role_definition.user.scope}

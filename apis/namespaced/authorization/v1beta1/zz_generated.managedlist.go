@@ -25,6 +25,15 @@ func (l *ManagementGroupPolicyExemptionList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this ManagementGroupPolicySetDefinitionList.
+func (l *ManagementGroupPolicySetDefinitionList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this ManagementLockList.
 func (l *ManagementLockList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
