@@ -169,11 +169,13 @@ type SubnetInitParameters struct {
 	RouteTableIDWoVersion *float64 `json:"routeTableIdWoVersion,omitempty" tf:"route_table_id_wo_version,omitempty"`
 
 	// A service_endpoint block as defined below.
-	ServiceEndpoint []ServiceEndpointInitParameters `json:"serviceEndpoint,omitempty" tf:"service_endpoint,omitempty"`
+	// +kubebuilder:validation:Optional
+	ServiceEndpoint []ServiceEndpointInitParameters `json:"serviceEndpoint" tf:"service_endpoint"`
 
 	// The list of IDs of Service Endpoint Policies to associate with the subnet.
+	// +kubebuilder:validation:Optional
 	// +listType=set
-	ServiceEndpointPolicyIds []*string `json:"serviceEndpointPolicyIds,omitempty" tf:"service_endpoint_policy_ids,omitempty"`
+	ServiceEndpointPolicyIds []*string `json:"serviceEndpointPolicyIds" tf:"service_endpoint_policy_ids"`
 
 	// The sharing scope of the subnet. Possible value is Tenant.
 	SharingScope *string `json:"sharingScope,omitempty" tf:"sharing_scope,omitempty"`
