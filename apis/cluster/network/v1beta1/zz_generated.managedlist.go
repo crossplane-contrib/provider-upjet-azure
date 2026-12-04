@@ -619,6 +619,42 @@ func (l *SecurityGroupList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this SecurityPerimeterAccessRuleList.
+func (l *SecurityPerimeterAccessRuleList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this SecurityPerimeterAssociationList.
+func (l *SecurityPerimeterAssociationList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this SecurityPerimeterList.
+func (l *SecurityPerimeterList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this SecurityPerimeterProfileList.
+func (l *SecurityPerimeterProfileList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this SecurityRuleList.
 func (l *SecurityRuleList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))

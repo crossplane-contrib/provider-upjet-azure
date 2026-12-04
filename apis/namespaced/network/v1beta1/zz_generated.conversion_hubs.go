@@ -223,6 +223,18 @@ func (tr *RouteTable) Hub() {}
 func (tr *SecurityGroup) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *SecurityPerimeter) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SecurityPerimeterAccessRule) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SecurityPerimeterAssociation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SecurityPerimeterProfile) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *SecurityRule) Hub() {}
 
 // Hub marks this type as a conversion hub.

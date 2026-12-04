@@ -1,0 +1,83 @@
+# SPDX-FileCopyrightText: 2026 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: network.azure.upbound.io/v1beta1
+kind: SecurityPerimeterAssociation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: network/v1beta1/securityperimeterassociation
+  labels:
+    testing.upbound.io/example-name: nspassoc
+  name: nspassoc-example
+spec:
+  forProvider:
+    accessMode: Audit
+    networkSecurityPerimeterProfileIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: nspassoc
+    resourceId: /subscriptions/${data.azurerm_client_config.current.subscription_id}/resourceGroups/nspassoc-example/providers/Microsoft.OperationalInsights/workspaces/nspassoc-example
+
+---
+
+apiVersion: operationalinsights.azure.upbound.io/v1beta3
+kind: Workspace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: network/v1beta1/securityperimeterassociation
+  labels:
+    testing.upbound.io/example-name: nspassoc
+  name: nspassoc-example
+spec:
+  forProvider:
+    location: West Europe
+    resourceGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: nspassoc
+
+---
+
+apiVersion: network.azure.upbound.io/v1beta1
+kind: SecurityPerimeter
+metadata:
+  annotations:
+    meta.upbound.io/example-id: network/v1beta1/securityperimeterassociation
+  labels:
+    testing.upbound.io/example-name: nspassoc
+  name: nspassoc-example
+spec:
+  forProvider:
+    location: West Europe
+    resourceGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: nspassoc
+
+---
+
+apiVersion: network.azure.upbound.io/v1beta1
+kind: SecurityPerimeterProfile
+metadata:
+  annotations:
+    meta.upbound.io/example-id: network/v1beta1/securityperimeterassociation
+  labels:
+    testing.upbound.io/example-name: nspassoc
+  name: nspassoc-example
+spec:
+  forProvider:
+    networkSecurityPerimeterIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: nspassoc
+
+---
+
+apiVersion: azure.upbound.io/v1beta1
+kind: ResourceGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: network/v1beta1/securityperimeterassociation
+  labels:
+    testing.upbound.io/example-name: nspassoc
+  name: nspassoc-example
+spec:
+  forProvider:
+    location: West Europe
