@@ -13,7 +13,7 @@ metadata:
   namespace: upbound-system
 spec:
   forProvider:
-    accessMode: Audit
+    accessMode: Learning
     networkSecurityPerimeterProfileIdSelector:
       matchLabels:
         testing.upbound.io/example-name: nspassocns

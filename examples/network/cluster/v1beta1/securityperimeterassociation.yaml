@@ -12,7 +12,7 @@ metadata:
   name: nspassoc-example
 spec:
   forProvider:
-    accessMode: Audit
+    accessMode: Learning
     networkSecurityPerimeterProfileIdSelector:
       matchLabels:
         testing.upbound.io/example-name: nspassoc
