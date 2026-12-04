@@ -770,6 +770,29 @@ func Configure(p *config.Provider) {
 		}
 	})
 
+	p.AddResourceConfigurator("azurerm_network_security_perimeter_profile", func(r *config.Resource) {
+		r.References["network_security_perimeter_id"] = config.Reference{
+			TerraformName: "azurerm_network_security_perimeter",
+			Extractor:     rconfig.ExtractResourceIDFuncPath,
+		}
+	})
+
+	p.AddResourceConfigurator("azurerm_network_security_perimeter_access_rule", func(r *config.Resource) {
+		r.References["network_security_perimeter_profile_id"] = config.Reference{
+			TerraformName: "azurerm_network_security_perimeter_profile",
+			Extractor:     rconfig.ExtractResourceIDFuncPath,
+		}
+	})
+
+	p.AddResourceConfigurator("azurerm_network_security_perimeter_association", func(r *config.Resource) {
+		r.References["network_security_perimeter_profile_id"] = config.Reference{
+			TerraformName: "azurerm_network_security_perimeter_profile",
+			Extractor:     rconfig.ExtractResourceIDFuncPath,
+		}
+		// Any PaaS resource can be associated, so there is no single kind to reference.
+		delete(r.References, "resource_id")
+	})
+
 	p.AddResourceConfigurator("azurerm_private_dns_resolver_virtual_network_link", func(r *config.Resource) {
 		r.References["virtual_network_id"] = config.Reference{
 			TerraformName: "azurerm_virtual_network",

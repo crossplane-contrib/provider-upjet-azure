@@ -1794,6 +1794,17 @@ var TerraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkManagers/manager1/verifierWorkspaces/workspace1
 	"azurerm_network_manager_verifier_workspace": config.TemplatedStringAsIdentifier("name", "{{ .parameters.network_manager_id }}/verifierWorkspaces/{{ .external_name }}"),
 
+	// network_security_perimeter
+	//
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/perimeter1
+	"azurerm_network_security_perimeter": config.TemplatedStringAsIdentifier("name", "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Microsoft.Network/networkSecurityPerimeters/{{ .external_name }}"),
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/perimeter1/profiles/profile1
+	"azurerm_network_security_perimeter_profile": config.TemplatedStringAsIdentifier("name", "{{ .parameters.network_security_perimeter_id }}/profiles/{{ .external_name }}"),
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/perimeter1/resourceAssociations/association1
+	"azurerm_network_security_perimeter_association": networkSecurityPerimeterAssociation(),
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/perimeter1/profiles/profile1/accessRules/rule1
+	"azurerm_network_security_perimeter_access_rule": config.TemplatedStringAsIdentifier("name", "{{ .parameters.network_security_perimeter_profile_id }}/accessRules/{{ .external_name }}"),
+
 	// mssql
 	//
 	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/group1/providers/Microsoft.Sql/servers/sqlServer1/devOpsAuditingSettings/default
@@ -2397,6 +2408,27 @@ func aiFoundryProjectExternalName() config.ExternalName {
 		}
 		return fmt.Sprintf("/subscriptions/%s/resourceGroups/%s/providers/Microsoft.MachineLearningServices/workspaces/%s",
 			parts[2], parts[4], externalName), nil
+	}
+	return e
+}
+
+// networkSecurityPerimeterAssociation uses the association name as
+// the external name. The association ID is scoped to the perimeter, not to the
+// profile referenced by network_security_perimeter_profile_id, so the
+// trailing "/profiles/<name>" segments are dropped from the profile ID.
+func networkSecurityPerimeterAssociation() config.ExternalName {
+	e := config.NameAsIdentifier
+	e.GetExternalNameFn = getResourceNameFromIDURLFn(1)
+	e.GetIDFn = func(_ context.Context, externalName string, parameters map[string]any, _ map[string]any) (string, error) {
+		profileID, ok := parameters["network_security_perimeter_profile_id"].(string)
+		if !ok || profileID == "" {
+			return "", errors.New("network_security_perimeter_profile_id is required to construct the resource ID")
+		}
+		parts := strings.Split(strings.TrimSuffix(profileID, "/"), "/")
+		if len(parts) < 3 || !strings.EqualFold(parts[len(parts)-2], "profiles") {
+			return "", fmt.Errorf("invalid network_security_perimeter_profile_id format: %s", profileID)
+		}
+		return fmt.Sprintf("%s/resourceAssociations/%s", strings.Join(parts[:len(parts)-2], "/"), externalName), nil
 	}
 	return e
 }
