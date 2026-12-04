@@ -96,6 +96,10 @@ import (
 	routeserverbgpconnection "github.com/upbound/provider-azure/v3/internal/controller/cluster/network/routeserverbgpconnection"
 	routetable "github.com/upbound/provider-azure/v3/internal/controller/cluster/network/routetable"
 	securitygroup "github.com/upbound/provider-azure/v3/internal/controller/cluster/network/securitygroup"
+	securityperimeter "github.com/upbound/provider-azure/v3/internal/controller/cluster/network/securityperimeter"
+	securityperimeteraccessrule "github.com/upbound/provider-azure/v3/internal/controller/cluster/network/securityperimeteraccessrule"
+	securityperimeterassociation "github.com/upbound/provider-azure/v3/internal/controller/cluster/network/securityperimeterassociation"
+	securityperimeterprofile "github.com/upbound/provider-azure/v3/internal/controller/cluster/network/securityperimeterprofile"
 	securityrule "github.com/upbound/provider-azure/v3/internal/controller/cluster/network/securityrule"
 	subnet "github.com/upbound/provider-azure/v3/internal/controller/cluster/network/subnet"
 	subnetnatgatewayassociation "github.com/upbound/provider-azure/v3/internal/controller/cluster/network/subnetnatgatewayassociation"
@@ -220,6 +224,10 @@ func Setup_network(mgr ctrl.Manager, o controller.Options) error {
 		routeserverbgpconnection.Setup,
 		routetable.Setup,
 		securitygroup.Setup,
+		securityperimeter.Setup,
+		securityperimeteraccessrule.Setup,
+		securityperimeterassociation.Setup,
+		securityperimeterprofile.Setup,
 		securityrule.Setup,
 		subnet.Setup,
 		subnetnatgatewayassociation.Setup,
@@ -350,6 +358,10 @@ func SetupGated_network(mgr ctrl.Manager, o controller.Options) error {
 		routeserverbgpconnection.SetupGated,
 		routetable.SetupGated,
 		securitygroup.SetupGated,
+		securityperimeter.SetupGated,
+		securityperimeteraccessrule.SetupGated,
+		securityperimeterassociation.SetupGated,
+		securityperimeterprofile.SetupGated,
 		securityrule.SetupGated,
 		subnet.SetupGated,
 		subnetnatgatewayassociation.SetupGated,
@@ -479,6 +491,10 @@ func SetupWebhookWithManager_network(mgr ctrl.Manager) error {
 		routeserverbgpconnection.SetupWebhookWithManager,
 		routetable.SetupWebhookWithManager,
 		securitygroup.SetupWebhookWithManager,
+		securityperimeter.SetupWebhookWithManager,
+		securityperimeteraccessrule.SetupWebhookWithManager,
+		securityperimeterassociation.SetupWebhookWithManager,
+		securityperimeterprofile.SetupWebhookWithManager,
 		securityrule.SetupWebhookWithManager,
 		subnet.SetupWebhookWithManager,
 		subnetnatgatewayassociation.SetupWebhookWithManager,

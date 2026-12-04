@@ -1,0 +1,88 @@
+# SPDX-FileCopyrightText: 2026 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: network.azure.m.upbound.io/v1beta1
+kind: SecurityPerimeterAssociation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: network/v1beta1/securityperimeterassociation
+  labels:
+    testing.upbound.io/example-name: nspassocns
+  name: nspassocns-example
+  namespace: upbound-system
+spec:
+  forProvider:
+    accessMode: Learning
+    networkSecurityPerimeterProfileIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: nspassocns
+    resourceId: /subscriptions/${data.azurerm_client_config.current.subscription_id}/resourceGroups/nspassocns-example/providers/Microsoft.OperationalInsights/workspaces/nspassocns-example
+
+---
+
+apiVersion: operationalinsights.azure.m.upbound.io/v1beta2
+kind: Workspace
+metadata:
+  annotations:
+    meta.upbound.io/example-id: network/v1beta1/securityperimeterassociation
+  labels:
+    testing.upbound.io/example-name: nspassocns
+  name: nspassocns-example
+  namespace: upbound-system
+spec:
+  forProvider:
+    location: West Europe
+    resourceGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: nspassocns
+
+---
+
+apiVersion: network.azure.m.upbound.io/v1beta1
+kind: SecurityPerimeter
+metadata:
+  annotations:
+    meta.upbound.io/example-id: network/v1beta1/securityperimeterassociation
+  labels:
+    testing.upbound.io/example-name: nspassocns
+  name: nspassocns-example
+  namespace: upbound-system
+spec:
+  forProvider:
+    location: West Europe
+    resourceGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: nspassocns
+
+---
+
+apiVersion: network.azure.m.upbound.io/v1beta1
+kind: SecurityPerimeterProfile
+metadata:
+  annotations:
+    meta.upbound.io/example-id: network/v1beta1/securityperimeterassociation
+  labels:
+    testing.upbound.io/example-name: nspassocns
+  name: nspassocns-example
+  namespace: upbound-system
+spec:
+  forProvider:
+    networkSecurityPerimeterIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: nspassocns
+
+---
+
+apiVersion: azure.m.upbound.io/v1beta1
+kind: ResourceGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: network/v1beta1/securityperimeterassociation
+  labels:
+    testing.upbound.io/example-name: nspassocns
+  name: nspassocns-example
+  namespace: upbound-system
+spec:
+  forProvider:
+    location: West Europe

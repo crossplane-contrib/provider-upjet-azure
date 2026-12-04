@@ -1989,6 +1989,17 @@ var TerraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	//
 	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup1/providers/Microsoft.Fabric/capacities/capacity1
 	"azurerm_fabric_capacity": config.TemplatedStringAsIdentifier("name", "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Microsoft.Fabric/capacities/{{ .external_name }}"),
+	//
+	// network security perimeter
+	//
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/perimeter1
+	"azurerm_network_security_perimeter": config.TemplatedStringAsIdentifier("name", "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Microsoft.Network/networkSecurityPerimeters/{{ .external_name }}"),
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/perimeter1/profiles/profile1
+	"azurerm_network_security_perimeter_profile": config.TemplatedStringAsIdentifier("name", "{{ .parameters.network_security_perimeter_id }}/profiles/{{ .external_name }}"),
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/perimeter1/resourceAssociations/association1
+	"azurerm_network_security_perimeter_association": networkSecurityPerimeterAssociation(),
+	// /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/perimeter1/profiles/profile1/accessRules/rule1
+	"azurerm_network_security_perimeter_access_rule": config.TemplatedStringAsIdentifier("name", "{{ .parameters.network_security_perimeter_profile_id }}/accessRules/{{ .external_name }}"),
 }
 
 var CLIReconciledExternalNameConfigs = map[string]config.ExternalName{}
@@ -2515,6 +2526,24 @@ func mssqlManagedInstanceFailoverGroupExternalName() config.ExternalName {
 		location = strings.ReplaceAll(strings.ToLower(location), " ", "")
 		return fmt.Sprintf("/subscriptions/%s/resourceGroups/%s/providers/Microsoft.Sql/locations/%s/instanceFailoverGroups/%s",
 			parts[2], parts[4], location, externalName), nil
+	}
+	return e
+}
+
+// networkSecurityPerimeterAssociation builds the association ID, which lives
+// under the perimeter, from the ID of the profile the association refers to.
+func networkSecurityPerimeterAssociation() config.ExternalName {
+	e := config.TemplatedStringAsIdentifier("name", "{{ .parameters.network_security_perimeter_profile_id }}/resourceAssociations/{{ .external_name }}")
+	e.GetIDFn = func(_ context.Context, externalName string, parameters map[string]any, _ map[string]any) (string, error) {
+		profileID, ok := parameters["network_security_perimeter_profile_id"].(string)
+		if !ok || profileID == "" {
+			return "", errors.New("network_security_perimeter_profile_id is required to construct the resource ID")
+		}
+		perimeterID, _, found := strings.Cut(profileID, "/profiles/")
+		if !found {
+			return "", errors.Errorf("invalid network_security_perimeter_profile_id format: %s", profileID)
+		}
+		return fmt.Sprintf("%s/resourceAssociations/%s", perimeterID, externalName), nil
 	}
 	return e
 }
