@@ -16,6 +16,24 @@ func (l *AccountNetworkRulesList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this AccountQueuePropertiesList.
+func (l *AccountQueuePropertiesList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this AccountStaticWebsiteList.
+func (l *AccountStaticWebsiteList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this BlobList.
 func (l *BlobList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))

@@ -1,0 +1,80 @@
+# SPDX-FileCopyrightText: 2026 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# Uptest cannot generate a random string that conforms to the Azure Storage
+# Account naming criteria, so this example succeeds as long as the hardcoded
+# `metadata.name` of the Account below is available:
+# https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview#storage-account-name
+
+apiVersion: storage.azure.upbound.io/v1beta1
+kind: AccountQueueProperties
+metadata:
+  annotations:
+    meta.upbound.io/example-id: storage/v1beta1/accountqueueproperties
+  labels:
+    testing.upbound.io/example-name: example-accountqueueproperties
+  name: example
+spec:
+  forProvider:
+    corsRule:
+      - allowedHeaders:
+          - x-ms-meta-*
+        allowedMethods:
+          - GET
+          - PUT
+        allowedOrigins:
+          - https://www.example.com
+        exposedHeaders:
+          - x-ms-meta-*
+        maxAgeInSeconds: 500
+    hourMetrics:
+      includeApis: true
+      retentionPolicyDays: 7
+      version: "1.0"
+    logging:
+      delete: true
+      read: true
+      retentionPolicyDays: 7
+      version: "1.0"
+      write: true
+    minuteMetrics:
+      includeApis: true
+      retentionPolicyDays: 7
+      version: "1.0"
+    storageAccountIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-accountqueueproperties
+
+---
+
+apiVersion: storage.azure.upbound.io/v1beta3
+kind: Account
+metadata:
+  annotations:
+    meta.upbound.io/example-id: storage/v1beta1/accountqueueproperties
+  labels:
+    testing.upbound.io/example-name: example-accountqueueproperties
+  name: examplequeueprops8a3c4e
+spec:
+  forProvider:
+    accountReplicationType: LRS
+    accountTier: Standard
+    location: West Europe
+    resourceGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example-accountqueueproperties
+
+---
+
+apiVersion: azure.upbound.io/v1beta1
+kind: ResourceGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: storage/v1beta1/accountqueueproperties
+  labels:
+    testing.upbound.io/example-name: example-accountqueueproperties
+  name: example-accountqueueproperties-${Rand.RFC1123Subdomain}
+spec:
+  forProvider:
+    location: West Europe

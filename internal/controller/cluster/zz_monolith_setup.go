@@ -703,6 +703,8 @@ import (
 	accountstorage "github.com/upbound/provider-azure/v3/internal/controller/cluster/storage/account"
 	accountlocaluser "github.com/upbound/provider-azure/v3/internal/controller/cluster/storage/accountlocaluser"
 	accountnetworkrules "github.com/upbound/provider-azure/v3/internal/controller/cluster/storage/accountnetworkrules"
+	accountqueueproperties "github.com/upbound/provider-azure/v3/internal/controller/cluster/storage/accountqueueproperties"
+	accountstaticwebsite "github.com/upbound/provider-azure/v3/internal/controller/cluster/storage/accountstaticwebsite"
 	blob "github.com/upbound/provider-azure/v3/internal/controller/cluster/storage/blob"
 	blobinventorypolicy "github.com/upbound/provider-azure/v3/internal/controller/cluster/storage/blobinventorypolicy"
 	container "github.com/upbound/provider-azure/v3/internal/controller/cluster/storage/container"
@@ -1474,6 +1476,8 @@ func Setup_monolith(mgr ctrl.Manager, o controller.Options) error {
 		accountstorage.Setup,
 		accountlocaluser.Setup,
 		accountnetworkrules.Setup,
+		accountqueueproperties.Setup,
+		accountstaticwebsite.Setup,
 		blob.Setup,
 		blobinventorypolicy.Setup,
 		container.Setup,
@@ -2251,6 +2255,8 @@ func SetupGated_monolith(mgr ctrl.Manager, o controller.Options) error {
 		accountstorage.SetupGated,
 		accountlocaluser.SetupGated,
 		accountnetworkrules.SetupGated,
+		accountqueueproperties.SetupGated,
+		accountstaticwebsite.SetupGated,
 		blob.SetupGated,
 		blobinventorypolicy.SetupGated,
 		container.SetupGated,
@@ -3027,6 +3033,8 @@ func SetupWebhookWithManager_monolith(mgr ctrl.Manager) error {
 		accountstorage.SetupWebhookWithManager,
 		accountlocaluser.SetupWebhookWithManager,
 		accountnetworkrules.SetupWebhookWithManager,
+		accountqueueproperties.SetupWebhookWithManager,
+		accountstaticwebsite.SetupWebhookWithManager,
 		blob.SetupWebhookWithManager,
 		blobinventorypolicy.SetupWebhookWithManager,
 		container.SetupWebhookWithManager,

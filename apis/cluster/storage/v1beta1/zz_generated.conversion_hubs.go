@@ -10,6 +10,12 @@ package v1beta1
 func (tr *AccountNetworkRules) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *AccountQueueProperties) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *AccountStaticWebsite) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *ContainerImmutabilityPolicy) Hub() {}
 
 // Hub marks this type as a conversion hub.

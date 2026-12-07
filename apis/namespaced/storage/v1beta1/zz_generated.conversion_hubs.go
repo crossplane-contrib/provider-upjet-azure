@@ -13,6 +13,12 @@ func (tr *AccountLocalUser) Hub() {}
 func (tr *AccountNetworkRules) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *AccountQueueProperties) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *AccountStaticWebsite) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *BlobInventoryPolicy) Hub() {}
 
 // Hub marks this type as a conversion hub.
