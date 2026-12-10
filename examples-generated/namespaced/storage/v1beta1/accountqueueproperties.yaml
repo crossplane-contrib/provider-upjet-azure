@@ -1,0 +1,78 @@
+# SPDX-FileCopyrightText: 2025 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+apiVersion: storage.azure.m.upbound.io/v1beta1
+kind: AccountQueueProperties
+metadata:
+  annotations:
+    meta.upbound.io/example-id: storage/v1beta1/accountqueueproperties
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: upbound-system
+spec:
+  forProvider:
+    corsRule:
+    - allowedHeaders:
+      - x-tempo-*
+      allowedMethods:
+      - GET
+      - PUT
+      allowedOrigins:
+      - http://www.example.com
+      exposedHeaders:
+      - x-tempo-*
+      maxAgeInSeconds: "500"
+    hourMetrics:
+      retentionPolicyDays: 7
+      version: "1.0"
+    logging:
+      delete: true
+      read: true
+      retentionPolicyDays: 7
+      version: "1.0"
+      write: true
+    minuteMetrics:
+      retentionPolicyDays: 7
+      version: "1.0"
+    storageAccountIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: azure.m.upbound.io/v1beta1
+kind: ResourceGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: storage/v1beta1/accountqueueproperties
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: upbound-system
+spec:
+  forProvider:
+    location: West Europe
+
+---
+
+apiVersion: storage.azure.m.upbound.io/v1beta2
+kind: Account
+metadata:
+  annotations:
+    meta.upbound.io/example-id: storage/v1beta1/accountqueueproperties
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: upbound-system
+spec:
+  forProvider:
+    accountReplicationType: GRS
+    accountTier: Standard
+    location: West Europe
+    resourceGroupNameSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    tags:
+      environment: staging

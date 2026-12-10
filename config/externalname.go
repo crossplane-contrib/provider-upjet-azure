@@ -853,6 +853,8 @@ var TerraformPluginSDKExternalNameConfigs = map[string]config.ExternalName{
 	// This resource does not have its own identifier, but rather uses the name of storage account.
 	// Following _Case 6_ from the **Adding a New Resource** guide
 	"azurerm_storage_account_network_rules":         config.IdentifierFromProvider,
+	"azurerm_storage_account_queue_properties":      config.IdentifierFromProvider,
+	"azurerm_storage_account_static_website":        config.IdentifierFromProvider,
 	"azurerm_storage_blob":                          storageBlob(),
 	"azurerm_storage_blob_inventory_policy":         config.IdentifierFromProvider,
 	"azurerm_storage_container":                     config.TemplatedStringAsIdentifier("name", "{{ .parameters.storage_account_id }}/blobServices/default/containers/{{ .external_name }}"),

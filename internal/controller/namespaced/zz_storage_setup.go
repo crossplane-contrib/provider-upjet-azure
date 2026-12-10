@@ -12,6 +12,8 @@ import (
 	account "github.com/upbound/provider-azure/v3/internal/controller/namespaced/storage/account"
 	accountlocaluser "github.com/upbound/provider-azure/v3/internal/controller/namespaced/storage/accountlocaluser"
 	accountnetworkrules "github.com/upbound/provider-azure/v3/internal/controller/namespaced/storage/accountnetworkrules"
+	accountqueueproperties "github.com/upbound/provider-azure/v3/internal/controller/namespaced/storage/accountqueueproperties"
+	accountstaticwebsite "github.com/upbound/provider-azure/v3/internal/controller/namespaced/storage/accountstaticwebsite"
 	blob "github.com/upbound/provider-azure/v3/internal/controller/namespaced/storage/blob"
 	blobinventorypolicy "github.com/upbound/provider-azure/v3/internal/controller/namespaced/storage/blobinventorypolicy"
 	container "github.com/upbound/provider-azure/v3/internal/controller/namespaced/storage/container"
@@ -35,6 +37,8 @@ func Setup_storage(mgr ctrl.Manager, o controller.Options) error {
 		account.Setup,
 		accountlocaluser.Setup,
 		accountnetworkrules.Setup,
+		accountqueueproperties.Setup,
+		accountstaticwebsite.Setup,
 		blob.Setup,
 		blobinventorypolicy.Setup,
 		container.Setup,
@@ -64,6 +68,8 @@ func SetupGated_storage(mgr ctrl.Manager, o controller.Options) error {
 		account.SetupGated,
 		accountlocaluser.SetupGated,
 		accountnetworkrules.SetupGated,
+		accountqueueproperties.SetupGated,
+		accountstaticwebsite.SetupGated,
 		blob.SetupGated,
 		blobinventorypolicy.SetupGated,
 		container.SetupGated,
@@ -92,6 +98,8 @@ func SetupWebhookWithManager_storage(mgr ctrl.Manager) error {
 		account.SetupWebhookWithManager,
 		accountlocaluser.SetupWebhookWithManager,
 		accountnetworkrules.SetupWebhookWithManager,
+		accountqueueproperties.SetupWebhookWithManager,
+		accountstaticwebsite.SetupWebhookWithManager,
 		blob.SetupWebhookWithManager,
 		blobinventorypolicy.SetupWebhookWithManager,
 		container.SetupWebhookWithManager,

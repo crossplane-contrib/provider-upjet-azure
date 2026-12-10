@@ -54,6 +54,20 @@ func Configure(p *config.Provider) { //nolint:gocyclo
 		}
 	})
 
+	p.AddResourceConfigurator("azurerm_storage_account_queue_properties", func(r *config.Resource) {
+		r.References["storage_account_id"] = config.Reference{
+			TerraformName: "azurerm_storage_account",
+			Extractor:     rconfig.ExtractResourceIDFuncPath,
+		}
+	})
+
+	p.AddResourceConfigurator("azurerm_storage_account_static_website", func(r *config.Resource) {
+		r.References["storage_account_id"] = config.Reference{
+			TerraformName: "azurerm_storage_account",
+			Extractor:     rconfig.ExtractResourceIDFuncPath,
+		}
+	})
+
 	p.AddResourceConfigurator("azurerm_storage_blob", func(r *config.Resource) {
 		r.Version = "v1beta2"
 		r.PreviousVersions = []string{"v1beta1"}
