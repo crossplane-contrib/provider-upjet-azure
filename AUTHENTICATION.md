@@ -13,6 +13,7 @@ configured by means of `azure.upbound.io/v1beta1/ProviderConfig` resources.
 - Authentication with long-term service principal credentials
 - Authentication using System-Assigned Managed Identities
 - Authentication using User-Assigned Managed Identities
+- Authentication using a ServiceAccount token
 
 The authentication mechanism to be used can be selected by setting the
 `spec.credentials.source` field of the `ProviderConfig` to one of the following
@@ -20,6 +21,7 @@ values:
 - `Secret`
 - `SystemAssignedManagedIdentity`
 - `UserAssignedManagedIdentity`
+- `OIDCTokenRequest`
 
 `Secret` is for configuring a set of long-term service principal credentials.
 `SystemAssignedManagedIdentity` is for configuring authentication using the 
@@ -28,6 +30,8 @@ And `UserAssignedManagedIdentity` is for configuring authentication using the
 user-assigned managed identity of the AKS cluster. As it will be detailed below,
 when `UserAssignedManagedIdentity` is used, the `spec.clientID` of the
 `ProviderConfig` should also be set.
+`OIDCTokenRequest` is for configuring authentication with a token that
+`provider-azure` requests for a Kubernetes `ServiceAccount`.
 
 If no authentication mechanism is specified, the default is to use the
 `Secret` authentication mechanism. 
@@ -170,9 +174,93 @@ that the managed identity being used as the **kubelet identity** in the AKS clus
 the required role assignments. The set of roles required by provider-azure depends
 on the resources being managed by it.Please refer to [[3]] for details.
 
+### Authentication using a ServiceAccount token
+With the `OIDCTokenRequest` source, `provider-azure` requests a short-lived
+token for a Kubernetes `ServiceAccount` via the TokenRequest API and exchanges
+it for an access token of the identity in `spec.clientID`, using a federated
+identity credential [[4]]. Each `ProviderConfig` references its own
+`ServiceAccount`, so every team or namespace can have its own Azure identity
+while one provider pod reconciles the resources of all of them. Unlike the
+managed identity methods above, this one doesn't depend on the identity of the
+AKS nodes: it works on any cluster whose OIDC issuer Microsoft Entra ID can
+reach.
+
+The identity is a user-assigned managed identity or an app registration. It
+needs a federated identity credential with the cluster's OIDC issuer URL, the
+subject `system:serviceaccount:<namespace>:<name>` and the audience
+`api://AzureADTokenExchange`. An identity can have at most 20 federated identity
+credentials [[5]]. The `ServiceAccount` needs no annotations, and the Azure
+workload identity webhook isn't involved.
+
+An example for the namespace-scoped `ProviderConfig` is as follows:
+
+```yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: provider-azure
+  namespace: team-a
+---
+apiVersion: azure.m.upbound.io/v1beta1
+kind: ProviderConfig
+metadata:
+  name: default
+  namespace: team-a
+spec:
+  credentials:
+    source: OIDCTokenRequest
+    oidcTokenRequest:
+      tokenConfig:
+        source: ServiceAccount
+        serviceAccountRef:
+          name: provider-azure
+  clientID: <clientId of the identity with the federated identity credential>
+  subscriptionID: <subscription ID>
+  tenantID: <tenant ID>
+```
+
+`serviceAccountRef.audience` is optional and defaults to
+`api://AzureADTokenExchange`. It must match the audience of the federated
+identity credential.
+
+For the namespace-scoped `ProviderConfig`, the `ServiceAccount` is always the
+one in the `ProviderConfig`'s own namespace, and validation rejects a
+`serviceAccountRef.namespace`. A `ProviderConfig` in one namespace therefore
+can't use an identity that is federated with another namespace's
+`ServiceAccount`. For the cluster-scoped `ClusterProviderConfig` and the legacy
+cluster-scoped `ProviderConfig`, `serviceAccountRef.namespace` is required and
+may name any namespace. Anyone who can create one of the cluster-scoped kinds
+can use every `ServiceAccount` that the provider may request tokens for, and
+with it every identity federated with one of them. Grant that permission as
+carefully as access to the identities themselves, and use the namespace-scoped
+`ProviderConfig` for tenants.
+
+The provider's own `ServiceAccount` needs the `create` verb on
+`serviceaccounts/token`, which Crossplane doesn't grant.
+`examples/deploymentruntimeconfig-oidc-token-request.yaml` grants it for the
+`ServiceAccount` name `provider-azure` in one tenant namespace. Keep the
+`resourceNames` of that role: without them the provider could request a token
+for any `ServiceAccount` in the namespaces it's bound in, and act as it.
+`examples/validatingadmissionpolicy-oidc-token-request.yaml` is an optional
+policy that allows no other credential source in a namespace-scoped
+`ProviderConfig`.
+
+The provider requests tokens that are valid for one hour and reuses each one
+for the first half of its lifetime. After the `ServiceAccount` is deleted, or
+the provider's permission to request tokens for it is revoked, no
+reconciliation that starts more than half an hour later authenticates as the
+identity. Operations that are already running keep the token they started
+with, and access tokens that Microsoft Entra ID has issued remain valid until
+they expire. To cut access off sooner, remove the identity's role assignments
+in Azure.
+
 [1]: https://marketplace.upbound.io/providers/upbound/provider-azure/v0.17.0
 
 [2]: https://learn.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview
 
 [3]: https://learn.microsoft.com/en-us/azure/aks/use-managed-identity
+
+[4]: https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-create-trust
+
+[5]: https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-considerations
 
