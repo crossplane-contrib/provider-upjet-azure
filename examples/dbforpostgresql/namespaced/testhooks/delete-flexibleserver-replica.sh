@@ -7,4 +7,4 @@ set -aeuo pipefail
 
 # Remove FlexibleServer with spec.forProvider.createMode==Replica first before removing source FlexibleServer
 # If deletion executed in parallel the source FlexibleServer will end with status Failed at provider.
-${KUBECTL} delete flexibleservers.dbforpostgresql.azure.m.upbound.io psqlreplicans
+${KUBECTL} delete flexibleservers.dbforpostgresql.azure.m.upbound.io -n upbound-system psqlreplicans

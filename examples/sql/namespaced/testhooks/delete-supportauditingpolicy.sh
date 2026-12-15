@@ -6,4 +6,4 @@ set -aeuo pipefail
 # SPDX-License-Identifier: CC0-1.0
 
 # the MSSQLServerMicrosoftSupportAuditingPolicy resource should be deleted before Account
-${KUBECTL} delete mssqlservermicrosoftsupportauditingpolicy.sql.azure.upbound.io --all
+${KUBECTL} delete mssqlservermicrosoftsupportauditingpolicy.sql.azure.m.upbound.io -n upbound-system --all

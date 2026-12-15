@@ -6,4 +6,4 @@ set -aeuo pipefail
 # SPDX-License-Identifier: CC0-1.0
 
 # Remove LinkedServiceAzureBlobStorage before removing secret
-${KUBECTL} delete linkedserviceazureblobstorage.datafactory.azure.upbound.io/lsabsexample --all
+${KUBECTL} delete linkedserviceazureblobstorage.datafactory.azure.m.upbound.io/lsabsexample -n upbound-system --all

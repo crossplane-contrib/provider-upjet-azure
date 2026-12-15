@@ -6,4 +6,4 @@ set -aeuo pipefail
 # SPDX-License-Identifier: CC0-1.0
 
 # Delete the SpringCloudAppMySQLAssociation resource before deleting secret with password
-${KUBECTL} delete springcloudappmysqlassociation.appplatform.azure.upbound.io --all
+${KUBECTL} delete springcloudappmysqlassociation.appplatform.azure.m.upbound.io -n upbound-system --all

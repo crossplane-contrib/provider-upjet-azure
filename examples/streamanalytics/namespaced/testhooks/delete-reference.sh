@@ -6,4 +6,4 @@ set -aeuo pipefail
 # SPDX-License-Identifier: CC0-1.0
 
 # Delete the ReferenceInputBlob resource before deleting secret with password
-${KUBECTL} delete referenceinputblob.streamanalytics.azure.upbound.io --all
+${KUBECTL} delete referenceinputblob.streamanalytics.azure.m.upbound.io -n upbound-system --all
