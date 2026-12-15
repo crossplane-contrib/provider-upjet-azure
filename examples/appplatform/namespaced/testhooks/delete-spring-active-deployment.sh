@@ -6,4 +6,4 @@ set -aeuo pipefail
 # SPDX-License-Identifier: CC0-1.0
 
 # Delete the Active Deployment resource before deleting the Cloud App istself
-${KUBECTL} delete springcloudactivedeployment.appplatform.azure.upbound.io --all
+${KUBECTL} delete springcloudactivedeployment.appplatform.azure.m.upbound.io -n upbound-system --all

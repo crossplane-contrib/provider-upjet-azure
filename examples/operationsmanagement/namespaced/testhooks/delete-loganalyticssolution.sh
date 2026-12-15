@@ -6,4 +6,4 @@ set -aeuo pipefail
 # SPDX-License-Identifier: CC0-1.0
 
 # Delete the LogAnalyticsSolution resource before deleting Workspace
-${KUBECTL} delete loganalyticssolution.operationsmanagement.azure.upbound.io --all
+${KUBECTL} delete loganalyticssolution.operationsmanagement.azure.m.upbound.io -n upbound-system --all

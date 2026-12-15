@@ -6,4 +6,4 @@ set -aeuo pipefail
 # SPDX-License-Identifier: CC0-1.0
 
 # Delete VirtualNetwork before removing ResourceGroup
-${KUBECTL} delete virtualnetwork.devtestlab.azure.upbound.io --all
+${KUBECTL} delete virtualnetwork.devtestlab.azure.m.upbound.io -n upbound-system --all

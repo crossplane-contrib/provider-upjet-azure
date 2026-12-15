@@ -6,4 +6,4 @@ set -aeuo pipefail
 # SPDX-License-Identifier: CC0-1.0
 
 # Delete the outputSynapse resource before deleting secret with password
-${KUBECTL} delete outputsynapse.streamanalytics.azure.upbound.io --all
+${KUBECTL} delete outputsynapse.streamanalytics.azure.m.upbound.io -n upbound-system --all

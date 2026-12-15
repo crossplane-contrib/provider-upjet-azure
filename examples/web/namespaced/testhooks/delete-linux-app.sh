@@ -6,4 +6,4 @@ set -aeuo pipefail
 # SPDX-License-Identifier: CC0-1.0
 
 # Remove LinuxApp first before removing AppPlan
-${KUBECTL} delete linuxwebapp.web.azure.upbound.io --all
+${KUBECTL} delete linuxwebapp.web.azure.m.upbound.io -n upbound-system --all

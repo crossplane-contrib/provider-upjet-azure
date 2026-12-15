@@ -7,4 +7,4 @@ set -aeuo pipefail
 
 # Remove MongoCluster with spec.forProvider.createMode==GeoReplica first before removing source MongoCluster
 # If deletion executed in parallel the source MongoCluster will end with status Failed at provider.
-${KUBECTL} delete mongoclusters.cosmosdb.azure.m.upbound.io examplemcreplica
+${KUBECTL} delete mongoclusters.cosmosdb.azure.m.upbound.io -n upbound-system examplemcreplica
