@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# Lets a provider package request tokens for the ServiceAccounts that
+# ProviderConfigs with the OIDCTokenRequest credential source reference.
+# Crossplane's RBAC manager doesn't grant the create verb on
+# serviceaccounts/token, so the provider needs it from here.
+#
+# Every provider package that reconciles managed resources with such a
+# ProviderConfig needs the permission. Use one DeploymentRuntimeConfig per
+# package, each with its own ServiceAccount name, and reference it from the
+# Provider:
+#   spec:
+#     runtimeConfigRef:
+#       name: provider-azure-network
+# Pinning the name is what lets the binding below exist before the provider
+# starts: otherwise the ServiceAccount is named after the provider revision.
+apiVersion: pkg.crossplane.io/v1beta1
+kind: DeploymentRuntimeConfig
+metadata:
+  name: provider-azure-network
+spec:
+  serviceAccountTemplate:
+    metadata:
+      name: provider-azure-network
+---
+# resourceNames limits the provider to the ServiceAccount names that are meant
+# for Azure federation. Without it the provider could request a token for any
+# ServiceAccount it's bound for, and act as that ServiceAccount.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: provider-azure-serviceaccount-token-creator
+rules:
+  - apiGroups: [""]
+    resources: ["serviceaccounts/token"]
+    resourceNames: ["provider-azure"]
+    verbs: ["create"]
+---
+# One RoleBinding per tenant namespace limits the permission to that namespace.
+# List the ServiceAccount of every provider package that needs it. The
+# subject's namespace is the one Crossplane is installed in.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: provider-azure-serviceaccount-token-creator
+  namespace: team-a
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: provider-azure-serviceaccount-token-creator
+subjects:
+  - kind: ServiceAccount
+    name: provider-azure-network
+    namespace: crossplane-system

@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# The provider requests a token for this ServiceAccount via the TokenRequest
+# API and exchanges it for an access token of the identity in clientID. That
+# identity needs a federated identity credential with the cluster's OIDC
+# issuer, the subject system:serviceaccount:team-a:provider-azure and the
+# audience api://AzureADTokenExchange. The ServiceAccount needs no annotations.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: provider-azure
+  namespace: team-a
+---
+apiVersion: azure.m.upbound.io/v1beta1
+kind: ProviderConfig
+metadata:
+  name: default
+  namespace: team-a
+spec:
+  credentials:
+    source: OIDCTokenRequest
+    oidcTokenRequest:
+      tokenConfig:
+        source: ServiceAccount
+        serviceAccountRef:
+          # The namespace is always the ProviderConfig's own namespace and
+          # must not be set here.
+          name: provider-azure
+  clientID: <clientId of the identity with the federated identity credential>
+  subscriptionID: <subscription ID>
+  tenantID: <tenant ID>

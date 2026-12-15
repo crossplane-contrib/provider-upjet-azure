@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 The Crossplane Authors <https://crossplane.io>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# Optional policy that allows OIDCTokenRequest as the only credential source of
+# the namespaced ProviderConfig, so that a tenant can't configure another
+# identity than the one federated with a ServiceAccount in its own namespace.
+# ValidatingAdmissionPolicy is available from Kubernetes 1.30.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: provider-azure-oidc-token-request-only
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["azure.m.upbound.io"]
+        apiVersions: ["v1beta1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["providerconfigs"]
+  matchConditions:
+    # The ProviderConfig reconciler removes its finalizer with an UPDATE.
+    # Matching it would leave a ProviderConfig that predates the policy stuck
+    # in Terminating.
+    - name: exclude-terminating
+      expression: "!has(object.metadata.deletionTimestamp)"
+  validations:
+    - expression: "object.spec.credentials.source == 'OIDCTokenRequest'"
+      message: "Only the 'OIDCTokenRequest' credential source is allowed."
+      reason: Forbidden
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: provider-azure-oidc-token-request-only
+spec:
+  policyName: provider-azure-oidc-token-request-only
+  validationActions: [Deny]

@@ -83,6 +83,60 @@ spec:
                     required:
                     - path
                     type: object
+                  oidcTokenRequest:
+                    description: |-
+                      OIDCTokenRequest configures authentication with an OIDC token that the
+                      provider requests on demand, instead of reading it from its own pod.
+                      The token is exchanged for the identity in clientID and tenantID through
+                      a federated identity credential.
+                      Only consulted when source is "OIDCTokenRequest".
+                    properties:
+                      tokenConfig:
+                        description: TokenConfig is the configuration for the OIDC
+                          token.
+                        properties:
+                          serviceAccountRef:
+                            description: |-
+                              ServiceAccountRef references a Kubernetes ServiceAccount whose token,
+                              obtained via the TokenRequest API, is used as the OIDC token.
+                              Only consulted when source is "ServiceAccount".
+                            properties:
+                              audience:
+                                default: api://AzureADTokenExchange
+                                description: |-
+                                  Audience is the intended audience of the requested ServiceAccount token.
+                                  It must match the audience of the federated identity credential, and is
+                                  "api://AzureADTokenExchange" by convention.
+                                type: string
+                              name:
+                                description: Name of the ServiceAccount.
+                                minLength: 1
+                                type: string
+                              namespace:
+                                description: |-
+                                  Namespace of the ServiceAccount.
+                                  Required for ClusterProviderConfig. Must not be set for the
+                                  namespace-scoped ProviderConfig, whose own namespace is always used.
+                                minLength: 1
+                                type: string
+                            required:
+                            - name
+                            type: object
+                          source:
+                            description: Source is the source of the OIDC token.
+                            enum:
+                            - ServiceAccount
+                            type: string
+                        required:
+                        - source
+                        type: object
+                        x-kubernetes-validations:
+                        - message: serviceAccountRef must be set if and only if source
+                            is 'ServiceAccount'
+                          rule: (self.source == 'ServiceAccount') == has(self.serviceAccountRef)
+                    required:
+                    - tokenConfig
+                    type: object
                   secretRef:
                     description: |-
                       A SecretRef is a reference to a secret key that contains the credentials
@@ -110,12 +164,16 @@ spec:
                     - UserAssignedManagedIdentity
                     - SystemAssignedManagedIdentity
                     - OIDCTokenFile
+                    - OIDCTokenRequest
                     - Upbound
                     - Filesystem
                     type: string
                 required:
                 - source
                 type: object
+                x-kubernetes-validations:
+                - message: oidcTokenRequest must be set if and only if source is 'OIDCTokenRequest'
+                  rule: (self.source == 'OIDCTokenRequest') == has(self.oidcTokenRequest)
               environment:
                 description: |-
                   The Cloud Environment which should be used. Possible values are "public",
@@ -203,6 +261,16 @@ spec:
             required:
             - credentials
             type: object
+            x-kubernetes-validations:
+            - message: serviceAccountRef.namespace must not be set on a namespaced
+                ProviderConfig; the ProviderConfig's own namespace is always used
+              rule: '!has(self.credentials.oidcTokenRequest) || !has(self.credentials.oidcTokenRequest.tokenConfig.serviceAccountRef)
+                || !has(self.credentials.oidcTokenRequest.tokenConfig.serviceAccountRef.__namespace__)'
+            - message: clientID, tenantID and subscriptionID must be set when credentials.source
+                is 'OIDCTokenRequest'
+              rule: self.credentials.source != 'OIDCTokenRequest' || (has(self.clientID)
+                && size(self.clientID) > 0 && has(self.tenantID) && size(self.tenantID)
+                > 0 && has(self.subscriptionID) && size(self.subscriptionID) > 0)
           status:
             description: A ProviderConfigStatus reflects the observed state of a ProviderConfig.
             properties:
