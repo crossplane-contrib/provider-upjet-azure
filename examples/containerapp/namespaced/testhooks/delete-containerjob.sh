@@ -9,4 +9,4 @@ set -aeuo pipefail
 # ManagedEnvironmentHasContainerAppsJobs: The specified environment example cannot be deleted because it still contains 1 Container Apps Jobs.
 # Environment cannot be deleted in expected time. 
 # This is a workaround for this problem to make autmated tests to work.
-${KUBECTL} delete containerjob.containerapp.azure.m.upbound.io -l testing.upbound.io/example-name=example
+${KUBECTL} delete containerjob.containerapp.azure.m.upbound.io -n upbound-system -l testing.upbound.io/example-name=example

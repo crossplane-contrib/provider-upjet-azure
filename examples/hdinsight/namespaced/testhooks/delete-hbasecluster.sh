@@ -6,4 +6,4 @@ set -aeuo pipefail
 # SPDX-License-Identifier: CC0-1.0
 
 # the HBaseCluster resource should be deleted before Account
-${KUBECTL} delete hbasecluster.hdinsight.azure.upbound.io --all
+${KUBECTL} delete hbasecluster.hdinsight.azure.m.upbound.io -n upbound-system --all

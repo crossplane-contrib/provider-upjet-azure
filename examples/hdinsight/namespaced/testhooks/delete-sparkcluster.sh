@@ -6,4 +6,4 @@ set -aeuo pipefail
 # SPDX-License-Identifier: CC0-1.0
 
 # the SparkCluster resource should be deleted before Account
-${KUBECTL} delete sparkcluster.hdinsight.azure.upbound.io --all
+${KUBECTL} delete sparkcluster.hdinsight.azure.m.upbound.io -n upbound-system --all

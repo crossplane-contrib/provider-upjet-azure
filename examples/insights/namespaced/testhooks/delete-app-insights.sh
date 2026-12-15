@@ -6,4 +6,4 @@ set -aeuo pipefail
 # SPDX-License-Identifier: CC0-1.0
 
 # Delete applicationinsightsanalyticsitem before deleting resource group
-${KUBECTL} delete applicationinsightsanalyticsitem.insights.azure.upbound.io --all
+${KUBECTL} delete applicationinsightsanalyticsitem.insights.azure.m.upbound.io -n upbound-system --all

@@ -6,4 +6,4 @@ set -aeuo pipefail
 # SPDX-License-Identifier: CC0-1.0
 
 # Remove Windows Function App first before removing AppPlan
-${KUBECTL} delete windowswebapp.web.azure.upbound.io --all
+${KUBECTL} delete windowswebapp.web.azure.m.upbound.io -n upbound-system --all

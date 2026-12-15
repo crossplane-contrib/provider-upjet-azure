@@ -8,4 +8,4 @@ set -aeuo pipefail
 # Note(jonasz-lasut): We are getting (permorming Delete: unexpected status 409...) exception if PrivateDNSResolverOutboundEndpoint for
 # the PrivateDNSResolverDNSForwardingRuleset got deleted before the PrivateDNSResolverDNSForwardingRuleset resource.
 # This is a workaround for this problem to make automated tests to work.
-${KUBECTL} delete privatednsresolverdnsforwardingruleset.network.azure.m.upbound.io -l testing.upbound.io/example-name=example
+${KUBECTL} delete privatednsresolverdnsforwardingruleset.network.azure.m.upbound.io -n upbound-system -l testing.upbound.io/example-name=example

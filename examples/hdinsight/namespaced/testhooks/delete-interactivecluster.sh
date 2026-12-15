@@ -6,4 +6,4 @@ set -aeuo pipefail
 # SPDX-License-Identifier: CC0-1.0
 
 # the InteractiveQueryCluster resource should be deleted before Account
-${KUBECTL} delete interactivequerycluster.hdinsight.azure.upbound.io --all
+${KUBECTL} delete interactivequerycluster.hdinsight.azure.m.upbound.io -n upbound-system --all
